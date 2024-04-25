@@ -1,0 +1,15 @@
+.lamond-menu-homescreen {
+    display: flex;
+    width: 100%;
+    max-width: 1032px;
+    margin: 0 auto;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.lamond-menu-homescreen-column {
+    max-width: 682px;
+    width: 100%;
+    top: 100px;
+    margin: 0 auto;
+}

@@ -10,8 +10,13 @@ if ( ! class_exists( 'LaMondMenuAdmin' ) ) {
 	
 		public function __construct() {
 			add_action('admin_menu', array($this, 'plugin_admin_page'));
-            add_action('admin_footer', array($this, 'print_scripts'));
+            add_action('admin_footer', array($this, 'logo_scripts'));
+            add_action('admin_footer', array($this, 'enqueue_admin_styles'));
 		}
+
+        public function enqueue_admin_styles() {
+            wp_enqueue_style('lamond-menu-admin', plugins_url( 'assets/css/lamond-menu-admin.css', __FILE__ ), array(), '1.0.0');
+        }
 	
 		public function plugin_admin_page() {
             add_menu_page(
@@ -36,22 +41,26 @@ if ( ! class_exists( 'LaMondMenuAdmin' ) ) {
             wp_enqueue_media();
 
             ?>
-            <div class='logo-preview-wrapper'>
-		        <img id='logo-transparent-preview' src='' width='100' height='100' style='max-height: 100px; width: 100px;'>
-	        </div>
-	        <input id="upload_logo_transparent_button" type="button" class="button" value="<?php _e( 'Upload logo transparent' ); ?>" />
-	        <input type='hidden' name='logo_transparent_attachment_id' id='logo_transparent_attachment_id' value=''>
-            
-            <div class='logo-preview-wrapper'>
-		        <img id='logo-sticky-preview' src='' width='100' height='100' style='max-height: 100px; width: 100px;'>
-	        </div>
-	        <input id="upload_logo_sticky_button" type="button" class="button" value="<?php _e( 'Upload logo sticky' ); ?>" />
-	        <input type='hidden' name='logo_sticky_attachment_id' id='logo_sticky_attachment_id' value=''>
+            <div class="lamond-menu-homescreen">
+                <div class="lamond-menu-homescreen-column">
+                    <h1>LaMond menu settings</h1>
+                    <div class='logo-preview-wrapper'>
+		                <img id='logo-transparent-preview' src='' width='100' height='100' style='max-height: 100px; width: 100px;'>
+	                </div>
+	                <input id="upload_logo_transparent_button" type="button" class="button" value="<?php _e( 'Upload logo transparent' ); ?>" />
+	                <input type='hidden' name='logo_transparent_attachment_id' id='logo_transparent_attachment_id' value=''>
 
+                    <div class='logo-preview-wrapper'>
+		                <img id='logo-sticky-preview' src='' width='100' height='100' style='max-height: 100px; width: 100px;'>
+	                </div>
+	                <input id="upload_logo_sticky_button" type="button" class="button" value="<?php _e( 'Upload logo sticky' ); ?>" />
+	                <input type='hidden' name='logo_sticky_attachment_id' id='logo_sticky_attachment_id' value=''>
+                </div>
+            </div>
             <?php
         }
 
-        public function print_scripts() {
+        public function logo_scripts() {
 
             $my_saved_attachment_post_id = get_option( 'media_selector_attachment_id', 0 );
         
