@@ -41,12 +41,12 @@ if ( ! class_exists( 'LaMondMenu' ) ) {
 			wp_enqueue_script( 'lamond-menu', plugins_url( 'assets/js/lamond-menu.js', __FILE__ ), array( 'jquery' ), '1.0.0', true );
 		}
 
-		public function navigation() {
+		public function navigation($menu_class) {
 			wp_nav_menu(
 				array(
 					'theme_location'  => 'lamond_menu',
-					'container'       => 'div',
-					'menu_class'      => 'menu',
+					'container'       => 'nav',
+					'container_class' => $menu_class,
 					'items_wrap'      => '<ul id="%1$s" class="%2$s">%3$s</ul>',
 					'depth'           => 0,
 				)
@@ -76,20 +76,18 @@ if ( ! class_exists( 'LaMondMenu' ) ) {
 
 			?>
 			<header class="lamond-menu <?php echo esc_attr( $header_classes ); ?>">
+				<div class="header-wrapper">
 				<div class="headlink">
    					<a href="<?php echo home_url(); ?>">
 						<?php echo $this->get_logo($logo_tr_id, 'transparent'); ?>
 						<?php echo $this->get_logo($logo_sticky_id, 'sticky'); ?>
 					</a>
 				</div>
-        		<nav class="navbar navbar-default navbar-fixed-top">
- 			   		<?php $this->navigation(); ?>
- 		    	</nav>
+ 			   	<?php $this->navigation("navbar"); ?>
 			
- 		    	<div class="nav_more"><i class="icon bars"></i></div>
-				<nav class="mobile-navbar">
-	 		  		<?php $this->navigation(); ?>
-	 	   		</nav>
+ 		    	<div class="nav_more"><i class="icon bars"></i></div>	
+	 			<?php $this->navigation("mobile-navbar"); ?>
+				</div>	
 			</header>
 			<?php
 		}

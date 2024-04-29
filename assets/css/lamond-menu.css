@@ -1,12 +1,24 @@
 header.lamond-menu {
     width: 100%;
+    font-size: 14px;
+}
+
+header.lamond-menu .header-wrapper {
+    width: 100%;
     max-width: 1200px;
     height: 100px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 14px;
+}
+
+header.lamond-menu.header-transparent {
+	position: absolute;
+	background-color: transparent;
+	box-shadow: none;
+	border-bottom: 0;
+    z-index: 10;
 }
 
 header.lamond-menu.header-sticky {
@@ -19,13 +31,6 @@ header.lamond-menu.header-sticky {
 
 header.lamond-menu .headlink {
     flex: 0 0 auto;
-}
-
-header.lamond-menu.header-transparent {
-	position: absolute;
-	background-color: transparent;
-	box-shadow: none;
-	border-bottom: 0;
 }
 
 .admin-bar header.lamond-menu.header-transparent  {
@@ -88,11 +93,11 @@ header.lamond-menu nav.navbar a {
     text-decoration: none;
 }
 
-header.lamond-menu nav.navbar >ul > li.menu-item-has-children, header.lamond-menu nav.navbar >ul > li.menu-item-has-children > a {
+header.lamond-menu nav.navbar > ul > li.menu-item-has-children, header.lamond-menu nav.navbar > ul > li.menu-item-has-children > a {
     cursor: default;
 }
 
-header.lamond-menu nav.navbar >ul > li.menu-item-has-children > a {
+header.lamond-menu nav.navbar > ul > li.menu-item-has-children > a {
     padding-right: 15px;
 }
 
