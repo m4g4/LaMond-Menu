@@ -55,11 +55,11 @@ header.lamond-menu.header-transparent .title-logo {
 \*------------------------------------*/
 
 
-header.lamond-menu nav {
+header.lamond-menu nav.navbar {
     padding: 0;
 }
 
-header.lamond-menu nav ul {
+header.lamond-menu nav.navbar ul {
     text-transform: uppercase;
     list-style: none;
     display: flex;
@@ -67,7 +67,7 @@ header.lamond-menu nav ul {
     padding: 0;
 }
 
-header.lamond-menu nav > ul > li {
+header.lamond-menu nav.navbar > ul > li {
     margin: 0;
     padding: 0;
     height: 80px;
@@ -77,39 +77,39 @@ header.lamond-menu nav > ul > li {
     position: relative;
 }
 
-header.lamond-menu nav > ul > li > a {
+header.lamond-menu nav.navbar > ul > li > a {
     color: #5a5a5a;
     display: block;
     padding: 0 12px;
     text-decoration: none;
 }
 
-header.lamond-menu nav a {
+header.lamond-menu nav.navbar a {
     text-decoration: none;
 }
 
-header.lamond-menu nav >ul > li.menu-item-has-children, header.lamond-menu nav >ul > li.menu-item-has-children > a {
+header.lamond-menu nav.navbar >ul > li.menu-item-has-children, header.lamond-menu nav.navbar >ul > li.menu-item-has-children > a {
     cursor: default;
 }
 
-header.lamond-menu nav >ul > li.menu-item-has-children > a {
+header.lamond-menu nav.navbar >ul > li.menu-item-has-children > a {
     padding-right: 15px;
 }
 
-header.lamond-menu nav > ul > li.menu-item-has-children > a:after {
+header.lamond-menu nav.navbar > ul > li.menu-item-has-children > a:after {
     font-family: 'Icons'; /* TODO */
     content: '\f0d7';
     padding-left: 5px;
 }
 
-header.lamond-menu nav li a:hover,
-header.lamond-menu nav li:hover > a,
-header.lamond-menu nav li.current-menu-item > a,
-header.lamond-menu nav li.current-menu-parent > a {
+header.lamond-menu nav.navbar li a:hover,
+header.lamond-menu nav.navbar li:hover > a,
+header.lamond-menu nav.navbar li.current-menu-item > a,
+header.lamond-menu nav.navbar li.current-menu-parent > a {
     color: #bfcb52;
 }
 
-header.lamond-menu nav li ul {
+header.lamond-menu nav.navbar li ul {
     border-top: 3px solid #bfcb52;
     top: 70px;
     left: 0;
@@ -118,21 +118,21 @@ header.lamond-menu nav li ul {
     z-index: 1;
 }
 
-header.lamond-menu nav li:last-child ul {
+header.lamond-menu nav.navbar li:last-child ul {
     right: 0;
 }
 
-header.lamond-menu nav > ul > li:hover > ul {
+header.lamond-menu nav.navbar > ul > li:hover > ul {
     display: block;
     background: #656567;
 }
 
-header.lamond-menu nav li ul li {
+header.lamond-menu nav.navbar li ul li {
     padding: 0 15px;
     width: 230px;
 }
 
-header.lamond-menu nav li ul li a {
+header.lamond-menu nav.navbar li ul li a {
     color: #c8c8cd;
     border-bottom: 1px dotted rgba(110, 110, 111, 1);
     display: flex;
@@ -145,12 +145,16 @@ header.lamond-menu nav li ul li a {
     font-size: 11px;
 }
 
-header.lamond-menu nav li ul a:hover {
+header.lamond-menu nav.navbar li ul a:hover {
     /*background: rgba(237,226,195,0.40);*/
     color: #bfcb52;
 }
 
 header.lamond-menu .nav_more {
+    display: none;
+}
+
+header.lamond-menu .mobile-navbar {
     display: none;
 }
 
