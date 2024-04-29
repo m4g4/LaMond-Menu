@@ -24,12 +24,12 @@ if ( ! class_exists( 'LaMondMenu' ) ) {
 		public function __construct() {
 			add_action( 'wp_footer', array( $this, 'enqueue_styles' ) );
 			add_action( 'wp_footer', array( $this, 'enqueue_scripts' ) );
-			add_action( 'ava_main_header', array( $this, 'add_header' ) );
+			add_action( 'wp_body_open', array( $this, 'add_header' ) );
 			
             add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'add_to_cart_fragments'), 50 );
 
             register_nav_menus(array(
-	            'lamond_menu' => esc_html__( 'LaMond menu', 'groovy-menu' ),
+	            'lamond_menu' => esc_html__( 'LaMond menu', 'lamond-menu' ),
             ));
 		}
 	
@@ -44,7 +44,7 @@ if ( ! class_exists( 'LaMondMenu' ) ) {
 		public function navigation() {
 			wp_nav_menu(
 				array(
-					'theme_location'  => 'header-menu',
+					'theme_location'  => 'lamond_menu',
 					'container'       => 'div',
 					'menu_class'      => 'menu',
 					'items_wrap'      => '<ul id="%1$s" class="%2$s">%3$s</ul>',
@@ -53,24 +53,44 @@ if ( ! class_exists( 'LaMondMenu' ) ) {
 			);
 		}
 
+		private function get_logo($id, $class) {
+			if (!empty($id)) {
+				$url = wp_get_attachment_url($id);
+				return '
+				<div class="title-logo '.$class.'">
+ 			   		<img src="'.$url.'" />
+ 		    	</div>
+				';
+			}
+		}
+
 		public function add_header() {
+			$logo_tr_id = get_option('lamond_menu_logo_transparent_id');
+			$logo_sticky_id = get_option('lamond_menu_logo_sticky_id');
+
+			if ( is_front_page()) {
+				$header_classes = 'header-transparent';
+			} else {
+				$header_classes = 'header-sticky';
+			}
+
 			?>
-   			<a href="<?php echo home_url(); ?>">
-				<div class="title-logo transparent">
- 			   		<img src="<?php bloginfo('template_directory'); ?>/images/annare_logo_new_gray.png" />
- 		    	</div>
-				<div class="title-logo sticky">
- 			   		<img src="<?php bloginfo('template_directory'); ?>/images/annare_logo_new_peach.png" />
- 		    	</div>
-			</a>
+			<header class="lamond-menu <?php echo esc_attr( $header_classes ); ?>">
+				<div class="headlink">
+   					<a href="<?php echo home_url(); ?>">
+						<?php echo $this->get_logo($logo_tr_id, 'transparent'); ?>
+						<?php echo $this->get_logo($logo_sticky_id, 'sticky'); ?>
+					</a>
+				</div>
         		<nav class="navbar navbar-default navbar-fixed-top">
- 			   	<?php $this->navigation(); ?>
+ 			   		<?php $this->navigation(); ?>
  		    	</nav>
 			
- 		    	<div id="nav_more"><i class="icon bars"></i></div>
-			<nav class="mobile-navbar">
-	 		  	<?php $this->navigation(); ?>
-	 	   	</nav>
+ 		    	<div class="nav_more"><i class="icon bars"></i></div>
+				<nav class="mobile-navbar">
+	 		  		<?php $this->navigation(); ?>
+	 	   		</nav>
+			</header>
 			<?php
 		}
 
