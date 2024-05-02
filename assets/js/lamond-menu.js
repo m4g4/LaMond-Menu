@@ -1,4 +1,4 @@
-function f($) {
+(function(){
     var utils = {
 
         'debounce': function (func, wait, immediate) {
@@ -85,4 +85,4 @@ function f($) {
     $(document).ready(function () {
         navigation.init();
     });
-} (jQuery);
+})(jQuery);
