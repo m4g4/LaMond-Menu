@@ -1,20 +1,26 @@
 header.lamond-menu {
     width: 100%;
+    height: 100%;
     font-size: 14px;
     position: fixed;
-    padding: 0 15px;
     box-sizing: border-box;
     top: 0;
+    z-index: 10;
+}
+
+header.lamond-menu .header-container {
+    width: 100%;
     background: rgba(50, 50, 50, 0.5);
 	box-shadow: 0 1px 10px -6px rgba(0, 0, 0, 0.42), 0 1px 10px 0 rgba(0, 0, 0, 0.12), 0 4px 5px -2px rgba(0, 0, 0, 0.1);
-	border-bottom: 1px solid #FDD2BB;
+    border-bottom: 1px solid #FDD2BB;
 	transition: background 100ms linear;
-    z-index: 10;
 }
 
 header.lamond-menu .header-wrapper {
     width: 100%;
     max-width: 1200px;
+    padding: 0 15px;
+    box-sizing: border-box;
     height: 87px;
     margin: 0 auto;
     display: flex;
@@ -24,12 +30,15 @@ header.lamond-menu .header-wrapper {
 
 header.lamond-menu.header-transparent {
 	position: absolute;
+}
+
+header.lamond-menu.header-transparent .header-container  {
 	background-color: rgba(255, 255, 255, 0.3);
 	box-shadow: none;
 	border-bottom: 0;
 }
 
-header.lamond-menu.header-sticky {
+header.lamond-menu.header-sticky .header-container {
     background-color: #f3f1f1;
 }
 
@@ -172,6 +181,7 @@ header.lamond-menu .mobile-navbar {
     width: 220px;
     height: 100%;
     box-sizing: border-box;
+    background-color: #ffffff;
     box-shadow: 0 0 1.6rem rgba(0,0,0,.25);
 }
 
@@ -253,11 +263,7 @@ header.lamond-menu .nav_more {
         display: none;
     }
 
-    header.lamond-menu .mobile-navbar {
-        display: block; /* TODO */
-    }
-
-    .nav_more {
+    header.lamond-menu .nav_more {
     	display: inline-block;
     }
 }
