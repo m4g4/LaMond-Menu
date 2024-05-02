@@ -1,6 +1,14 @@
 header.lamond-menu {
     width: 100%;
     font-size: 14px;
+    position: fixed;
+    padding: 0 15px;
+    box-sizing: border-box;
+    top: 0;
+    background: rgba(50, 50, 50, 0.5);
+	box-shadow: 0 1px 10px -6px rgba(0, 0, 0, 0.42), 0 1px 10px 0 rgba(0, 0, 0, 0.12), 0 4px 5px -2px rgba(0, 0, 0, 0.1);
+	border-bottom: 1px solid #FDD2BB;
+	transition: background 100ms linear;
 }
 
 header.lamond-menu .header-wrapper {
@@ -54,11 +62,13 @@ header.lamond-menu.header-transparent .title-logo {
 	top: 6px;
 }
 
-
 /*------------------------------------*\
-    MENU
+    NAVIGATION - SCREEN
 \*------------------------------------*/
 
+header.lamond-menu nav a {
+    text-decoration: none;
+}
 
 header.lamond-menu nav.navbar {
     padding: 0;
@@ -84,13 +94,7 @@ header.lamond-menu nav.navbar > ul > li {
 
 header.lamond-menu nav.navbar > ul > li > a {
     color: #5a5a5a;
-    display: block;
     padding: 0 12px;
-    text-decoration: none;
-}
-
-header.lamond-menu nav.navbar a {
-    text-decoration: none;
 }
 
 header.lamond-menu nav.navbar > ul > li.menu-item-has-children, header.lamond-menu nav.navbar > ul > li.menu-item-has-children > a {
@@ -151,18 +155,112 @@ header.lamond-menu nav.navbar li ul li a {
 }
 
 header.lamond-menu nav.navbar li ul a:hover {
-    /*background: rgba(237,226,195,0.40);*/
     color: #bfcb52;
 }
 
-header.lamond-menu .nav_more {
-    display: none;
-}
+/*------------------------------------*\
+    NAVIGATION - MOBILE
+\*------------------------------------*/
 
 header.lamond-menu .mobile-navbar {
     display: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 15px;
+    width: 220px;
+    height: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 0 1.6rem rgba(0,0,0,.25);
+}
+
+header.lamond-menu nav.mobile-navbar ul {
+    text-transform: uppercase;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+
+header.lamond-menu nav.mobile-navbar > ul > li {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px dotted rgba(90, 90, 90, 1);
+    font-size: 11px;
+}
+
+header.lamond-menu nav.mobile-navbar ul li  a {
+    padding: 9px 0;
+}
+
+header.lamond-menu nav.mobile-navbar > ul > li > a {
+    color: #5a5a5a;
+}
+
+header.lamond-menu nav.mobile-navbar > ul > li.menu-item-has-children,
+header.lamond-menu nav.mobile-navbar > ul > li.menu-item-has-children > a {
+    cursor: default;
+}
+
+header.lamond-menu nav.mobile-navbar > ul > li.menu-item-has-children > a {
+    padding-right: 15px;
+}
+
+header.lamond-menu nav.namobile-navbarbar > ul > li.menu-item-has-children > a:after {
+    font-family: 'Icons'; /* TODO */
+    content: '\f0d7';
+    padding-left: 5px;
+}
+
+header.lamond-menu nav.mobile-navbar li a:hover,
+header.lamond-menu nav.mobile-navbar li.current-menu-item > a,
+header.lamond-menu nav.mobile-navbar li.current-menu-parent > a {
+    color: #bfcb52;
+}
+
+header.lamond-menu nav.mobile-navbar li ul {
+    padding-left: 15px;
+}
+
+header.lamond-menu nav.mobile-navbar li ul li a {
+    border-bottom: 1px dotted rgba(110, 110, 111, 1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px 12px 0;
+    white-space: initial;
+    line-height: 1.4;
+    font-size: 11px;
+}
+
+header.lamond-menu nav.mobile-navbar li ul a:hover {
+    color: #bfcb52;
+}
+
+/* ---------------------------------------------  */
+
+header.lamond-menu .nav_more {
+    color: #686868;
+    display: none;
+	cursor: pointer;
 }
 
 @media screen and (max-width: 767px) {
-    
+    header.lamond-menu {
+        height: 100%;
+    }
+
+    header.lamond-menu .navbar {
+        display: none;
+    }
+
+    header.lamond-menu .mobile-navbar {
+        display: block; /* TODO */
+    }
+
+    .nav_more {
+    	display: inline-block;
+    }
 }
