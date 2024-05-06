@@ -358,7 +358,6 @@ header.lamond-menu .mobile .close_panel i {
 
 header.lamond-menu nav.mobile-navbar {
     flex: 1 0 auto;
-    opacity: 0; /* Opacity is animated! */
 }
 
 header.lamond-menu nav.mobile-navbar ul {
