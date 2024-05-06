@@ -1,6 +1,5 @@
-(function(){
+(function($){
     var utils = {
-
         'debounce': function (func, wait, immediate) {
             var timeout;
             return function () {
@@ -24,38 +23,88 @@
     var navigation = {
         'init': function () {
             this.attachScrollNavbarTransparency();
+            this.attachResizeObserver();
             this.initNavMoreClickHandler();
             this.toggleNavbarTransparency();
+            this.initCollapseHandlers();
+            this.initCloseMobileNavigationHandler();
         },
 
         'initNavMoreClickHandler': function () {
-            var bVisible = false;
-            $(".nav_more").click(function () {
-                if (bVisible == true) {
-                    $('nav.mobile-navbar').css({ 'display': 'none' });
-                    $('.nav_more a').css({ 'background': '' });
-                    bVisible = false;
-                    $('.lamond-menu.header-sticky').removeClass('menu-open');
-                    if ($('.lamond-menu.header-sticky.scrolled').length === 0) {
-                        $('.lamond-menu.header-sticky').addClass('header-transparent');
-                        $('.lamond-menu.header-sticky').removeClass('header-sticky');
-                    }
+            var self = this;
+            $(".lamond-menu .nav_more").click(function () {
+                if (self.isMobileMenuOpen()) {
+                    self.closeMobileMenu();
                 } else {
-                    $('.lamond-menu nav.mobile-navbar').css({ 'display': 'block' });
-                    $('.lamond-menu .nav_more a').css({ 'background': '#FACBB6' });
-                    bVisible = true;
-                    if ($('.lamond-menu.header-transparent').length > 0) {
-                        $('.lamond-menu.header-transparent').addClass('header-sticky menu-open');
-                        $('.lamond-menu.header-transparent').removeClass('header-transparent');
-                    }
+                    self.openMobileMenu();
                 }
             });
+        },
+
+        'initCollapseHandlers': function () {
+            $(".lamond-menu .mobile-navbar > ul li.menu-item-has-children a").click(function () {
+                if ($(this).parent().hasClass('expanded')) {
+                    $(this).parent().removeClass('expanded');
+                } else {
+                    $(this).parent().addClass('expanded');
+                }
+            });
+        },
+
+        'initCloseMobileNavigationHandler': function () {
+            var self = this;
+            var isTarget = function (eventTarget, target) {
+                return target.is(eventTarget) || target.has(eventTarget).length > 0;
+            }
+
+            $(document).on("click", function(event){
+                var navigation = $(".lamond-menu .mobile");
+                var navigationBtn = $(".lamond-menu .nav_more");
+              
+                if (!isTarget(event.target, navigation) && !isTarget(event.target, navigationBtn)) {
+                    self.closeMobileMenu();
+                }
+            });
+
+            $('.lamond-menu .close_panel i').on("click", function(event){
+                self.closeMobileMenu();
+            });
+        },
+
+        'isMobileMenuOpen': function () {
+            return $('.lamond-menu').hasClass('menu-open');
+        },
+
+        'openMobileMenu': function () {
+            $('.lamond-menu').addClass('menu-open');
+            $('.lamond-menu .mobile-navbar').addClass('animate__animated animate__fadeInRight');
+            $('.lamond-menu .lamond-menu-minicart').addClass('animate__animated animate__fadeInUp');
+        },
+
+        'closeMobileMenu': function () {
+            $('.lamond-menu').removeClass('menu-open');
+            $('.lamond-menu .mobile-navbar').removeClass('animate__animated animate__fadeInRight');
+            $('.lamond-menu .lamond-menu-minicart').removeClass('animate__animated animate__fadeInUp');
         },
 
         'attachScrollNavbarTransparency': function () {
             var toggleTransparency = utils.debounce(this.toggleNavbarTransparency, 17);
             $(window).on(
                 'scroll', toggleTransparency
+            );
+        },
+
+        'attachResizeObserver': function () {
+            var self = this;
+
+            var toggleResize = utils.debounce(function () {
+                if (self.isMobileMenuOpen() && $(window).width() >= 768) {
+                    self.closeMobileMenu();
+                }
+            }, 50);
+
+            $(window).on(
+                'resize', toggleResize
             );
         },
 
@@ -68,13 +117,13 @@
 
             if ($(document).scrollTop() > headerWithTopbar) {
                 navbarHome.addClass('scrolled');
-                if ($('.lamond-menu.header-transparent')) {
+                if ($('.lamond-menu.header-transparent').length > 0) {
                     navbarHome.removeClass('header-transparent');
                     navbarHome.addClass('header-sticky');
                 }
             } else {
                 navbarHome.removeClass('scrolled');
-                if ($('.lamond-menu.header-sticky.menu-open').length === 0) {
+                if ($('.lamond-menu.header-sticky').length > 0) {
                     navbarHome.addClass('header-transparent');
                     navbarHome.removeClass('header-sticky');
                 }

@@ -17,7 +17,8 @@ function lamond_menu_admin_page()
 							<td>
 								<div class='logo-preview-wrapper'>
 									<img id='logo-transparent-preview' src='' width='100' height='100'
-										style='max-height: 100px; width: 100px;'>
+										style='max-height: 100px; width: 100px;'><br/>
+									<span class="logo-path" id='logo-transparent-path'></span>
 								</div>
 								<input id="upload_logo_transparent_button" type="button" class="button"
 									value="<?php _e('Upload logo transparent'); ?>" />
@@ -31,7 +32,8 @@ function lamond_menu_admin_page()
 							<td>
 								<div class='logo-preview-wrapper'>
 									<img id='logo-sticky-preview' src='' width='100' height='100'
-										style='max-height: 100px; width: 100px;'>
+										style='max-height: 100px; width: 100px;'><br/>
+										<span class="logo-path" id='logo-sticky-path'></span>
 								</div>
 								<input id="upload_logo_sticky_button" type="button" class="button"
 									value="<?php _e('Upload logo sticky'); ?>" />

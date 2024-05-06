@@ -13,3 +13,13 @@
     top: 100px;
     margin: 0 auto;
 }
+
+.logo-preview-wrapper {
+    padding-bottom: 10px;
+}
+
+.logo-path {
+    color: #666;
+    font-style: italic;
+    font-size: 0.8em;
+}
