@@ -22,12 +22,12 @@ if (!class_exists('LaMondMenuAdmin')) {
 
         public function enqueue_admin_styles()
         {
-            wp_enqueue_style('lamond-menu-admin', plugins_url('assets/css/lamond-menu-admin.css', __FILE__), array(), '1.0.0');
+            wp_enqueue_style('lamond-menu-admin', plugins_url('assets/css/lamond-menu-admin.min.css', __FILE__), array(), '1.0.0');
         }
 
         public function enqueue_admin_scripts()
         {
-            wp_enqueue_script('lamond-menu-admin', plugins_url('assets/js/lamond-menu-admin.js', __FILE__), array('jquery'), '1.0.0', true);
+            wp_enqueue_script('lamond-menu-admin', plugins_url('assets/js/lamond-menu-admin.min.js', __FILE__), array('jquery'), '1.0.0', true);
 
             wp_localize_script(
                 'lamond-menu-admin',
