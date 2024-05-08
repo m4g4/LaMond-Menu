@@ -40,8 +40,8 @@ if (!class_exists('LaMondMenu')) {
 
 		public function enqueue_styles()
 		{
-			wp_enqueue_style('lamond-menu', plugins_url('assets/css/lamond-menu.min.css', __FILE__), array(), '1.0.0');
-			wp_enqueue_style('lamond-menu-icons', plugins_url('assets/css/lamond-menu-icon.min.css', __FILE__), array(), '2.5.0');
+			wp_enqueue_style('lamond-menu', plugins_url('assets/css/lamond-menu.min.css', __FILE__), array(), '1.2.0');
+			wp_enqueue_style('lamond-menu-icons', plugins_url('assets/css/lamond-menu-icon.min.css', __FILE__), array(), '2.5.2');
 		}
 
 		public function enqueue_scripts()

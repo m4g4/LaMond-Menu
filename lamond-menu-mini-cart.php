@@ -13,7 +13,7 @@ function get_woocommerce_minicart()
     $output_html .= '<a href="' . get_permalink(wc_get_page_id('cart')) . '"
 										   class="lamond-menu-minicart-link">
 											<div class="lamond-menu-minicart-icon-wrapper">
-												<i class="shopping bag icon"></i>
+												<i class="shopping bag2 icon"></i>
 												<span class="lamond-menu-minicart-text">'
         . esc_html__('Košík', 'lamond-menu') . // TODO translate
         '</span>'
