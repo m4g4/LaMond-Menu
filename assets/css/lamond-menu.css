@@ -97,6 +97,7 @@ header.lamond-menu nav ul li {
 }
 
 header.lamond-menu nav a {
+    white-space: nowrap;
     text-decoration: none;
 }
 
