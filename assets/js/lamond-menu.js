@@ -99,6 +99,7 @@
 
             var setMobileMenuHeight = function() {
                 $("header.lamond-menu .mobile").css("min-height", window.innerHeight + "px");
+                $("header.lamond-menu .mobile").css("max-height", window.innerHeight + "px");
             };
 
             var toggleResize = utils.debounce(function () {
