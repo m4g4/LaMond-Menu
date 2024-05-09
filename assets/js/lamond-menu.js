@@ -97,15 +97,25 @@
         'attachResizeObserver': function () {
             var self = this;
 
+            var setMobileMenuHeight = function() {
+                $("header.lamond-menu .mobile").css("min-height", window.innerHeight + "px");
+            };
+
             var toggleResize = utils.debounce(function () {
-                if (self.isMobileMenuOpen() && $(window).width() >= 768) {
-                    self.closeMobileMenu();
+                if (self.isMobileMenuOpen()) {
+                    if ($(window).width() >= 768) {
+                        self.closeMobileMenu();
+                    }
+                    setMobileMenuHeight();
                 }
+                
             }, 50);
 
             $(window).on(
                 'resize', toggleResize
             );
+
+            setMobileMenuHeight();
         },
 
         'toggleNavbarTransparency': function () {
