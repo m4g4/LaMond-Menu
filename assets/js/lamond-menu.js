@@ -107,9 +107,8 @@
                     if ($(window).width() >= 768) {
                         self.closeMobileMenu();
                     }
-                    setMobileMenuHeight();
                 }
-                
+                setMobileMenuHeight();
             }, 50);
 
             $(window).on(
