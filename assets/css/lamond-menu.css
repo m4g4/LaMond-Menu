@@ -228,12 +228,14 @@ header.lamond-menu.header-transparent .screen .lamond-menu-minicart > a {
     color: #f3f1f1;
 }
 
-header.lamond-menu .lamond-menu-minicart-icon-wrapper i {
+header.lamond-menu .lamond-menu-minicart-icon-wrapper i,
+.lamond-mobile-menu .lamond-menu-minicart-icon-wrapper i {
     font-size: 24px;
     margin: 0;
 }
 
-header.lamond-menu .lamond-menu-minicart {
+header.lamond-menu .lamond-menu-minicart,
+.lamond-mobile-menu .lamond-menu-minicart {
     position: relative;
 }
 
@@ -292,7 +294,8 @@ header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__bu
     display: none;
 }
 
-header.lamond-menu .lamond-menu-minicart .lm-cart-counter {
+header.lamond-menu .lamond-menu-minicart .lm-cart-counter, 
+.lamond-mobile-menu .lamond-menu-minicart .lm-cart-counter {
     display: inline-block;
     position: absolute;
     top: 0;
@@ -310,7 +313,8 @@ header.lamond-menu .screen .lamond-menu-minicart .lm-cart-counter {
     right: 10px;
 }
 
-header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty {
+header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty,
+.lamond-mobile-menu .lamond-menu-minicart .lm-cart-counter.empty {
     display: none;
 }
 
@@ -324,6 +328,7 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty {
     position: fixed;
     top: 0;
     right: 0;
+	transform: translateX(100%);
     padding: 15px;
     width: 220px;
     display: flex;
@@ -336,9 +341,8 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty {
     z-index: 100;
 }
 
-.lamond-mobile-menu {
-    transform: translateX(100%);
-    transition: transform 0.3s ease-in-out;
+.lamond-mobile-menu.menu-activated {
+	transition: transform 0.3s ease-in-out;
 }
 
 .lamond-mobile-menu.menu-open {

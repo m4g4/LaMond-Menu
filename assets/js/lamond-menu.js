@@ -76,6 +76,9 @@
         },
 
         'openMobileMenu': function () {
+			if (!$('.lamond-mobile-menu').hasClass('menu-activated'))
+				$('.lamond-mobile-menu').addClass('menu-activated');
+			
             $('.lamond-mobile-menu').addClass('menu-open');
             $('.lamond-mobile-menu .mobile-navbar').addClass('animate__animated animate__fadeInRight');
             $('.lamond-mobile-menu .lamond-menu-minicart').addClass('animate__animated animate__fadeInUp');
