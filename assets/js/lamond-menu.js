@@ -42,7 +42,7 @@
         },
 
         'initCollapseHandlers': function () {
-            $(".lamond-menu .mobile-navbar > ul li.menu-item-has-children a").click(function () {
+            $(".lamond-mobile-menu .mobile-navbar > ul li.menu-item-has-children a").click(function () {
                 if ($(this).parent().hasClass('expanded')) {
                     $(this).parent().removeClass('expanded');
                 } else {
@@ -58,7 +58,7 @@
             }
 
             $(document).on("click", function(event){
-                var navigation = $(".lamond-menu .mobile");
+                var navigation = $(".lamond-mobile-menu");
                 var navigationBtn = $(".lamond-menu .nav_more");
               
                 if (!isTarget(event.target, navigation) && !isTarget(event.target, navigationBtn)) {
@@ -66,25 +66,25 @@
                 }
             });
 
-            $('.lamond-menu .close_panel i').on("click", function(event){
+            $('.lamond-mobile-menu .close_panel i').on("click", function(event){
                 self.closeMobileMenu();
             });
         },
 
         'isMobileMenuOpen': function () {
-            return $('.lamond-menu').hasClass('menu-open');
+            return $('.lamond-mobile-menu').hasClass('menu-open');
         },
 
         'openMobileMenu': function () {
-            $('.lamond-menu').addClass('menu-open');
-            $('.lamond-menu .mobile-navbar').addClass('animate__animated animate__fadeInRight');
-            $('.lamond-menu .lamond-menu-minicart').addClass('animate__animated animate__fadeInUp');
+            $('.lamond-mobile-menu').addClass('menu-open');
+            $('.lamond-mobile-menu .mobile-navbar').addClass('animate__animated animate__fadeInRight');
+            $('.lamond-mobile-menu .lamond-menu-minicart').addClass('animate__animated animate__fadeInUp');
         },
 
         'closeMobileMenu': function () {
-            $('.lamond-menu').removeClass('menu-open');
-            $('.lamond-menu .mobile-navbar').removeClass('animate__animated animate__fadeInRight');
-            $('.lamond-menu .lamond-menu-minicart').removeClass('animate__animated animate__fadeInUp');
+            $('.lamond-mobile-menu').removeClass('menu-open');
+            $('.lamond-mobile-menu .mobile-navbar').removeClass('animate__animated animate__fadeInRight');
+            $('.lamond-mobile-menu .lamond-menu-minicart').removeClass('animate__animated animate__fadeInUp');
         },
 
         'attachScrollNavbarTransparency': function () {
@@ -98,8 +98,8 @@
             var self = this;
 
             var setMobileMenuHeight = function() {
-                $("header.lamond-menu .mobile").css("min-height", window.innerHeight + "px");
-                $("header.lamond-menu .mobile").css("max-height", window.innerHeight + "px");
+                $(".lamond-mobile-menu").css("min-height", window.innerHeight + "px");
+                $(".lamond-mobile-menu").css("max-height", window.innerHeight + "px");
             };
 
             var toggleResize = utils.debounce(function () {

@@ -40,13 +40,13 @@ if (!class_exists('LaMondMenu')) {
 
 		public function enqueue_styles()
 		{
-			wp_enqueue_style('lamond-menu', plugins_url('assets/css/lamond-menu.min.css', __FILE__), array(), '1.4.0');
+			wp_enqueue_style('lamond-menu', plugins_url('assets/css/lamond-menu.min.css', __FILE__), array(), '2.0.0');
 			wp_enqueue_style('lamond-menu-icons', plugins_url('assets/css/lamond-menu-icon.min.css', __FILE__), array(), '2.6.0');
 		}
 
 		public function enqueue_scripts()
 		{
-			wp_enqueue_script('lamond-menu', plugins_url('assets/js/lamond-menu.min.js', __FILE__), array('jquery'), '1.2.0', true);
+			wp_enqueue_script('lamond-menu', plugins_url('assets/js/lamond-menu.min.js', __FILE__), array('jquery'), '2.0.0', true);
 		}
 
 		public function navigation($menu_class)
@@ -97,17 +97,15 @@ if (!class_exists('LaMondMenu')) {
 							<?php $this->navigation("navbar"); ?>
 							<?php echo get_woocommerce_minicart(); ?>
 						</div>
-						
-
 						<div class="nav_more"><i class="icon bars"></i></div>
-						<div class="mobile">
-							<div class="close_panel"><i class="icon close"></i></div>
-							<?php $this->navigation("mobile-navbar"); ?>
-							<?php echo get_woocommerce_minicart(); ?>
-						</div>
 					</div>
 				</div>
 			</header>
+			<div class="lamond-mobile-menu">
+				<div class="close_panel"><i class="icon close"></i></div>
+				<?php $this->navigation("mobile-navbar"); ?>
+				<?php echo get_woocommerce_minicart(); ?>
+			</div>
 			<?php
 		}
 

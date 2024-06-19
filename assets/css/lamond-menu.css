@@ -91,12 +91,12 @@ header.lamond-menu.header-transparent .title-logo {
     NAVIGATION - COMMON
 \*------------------------------------*/
 
-header.lamond-menu nav ul li {
+header.lamond-menu nav ul li, .lamond-mobile-menu nav ul li {
     line-height: normal;
     margin-bottom: 0;
 }
 
-header.lamond-menu nav a {
+header.lamond-menu nav a, .lamond-mobile-menu nav a {
     white-space: nowrap;
     text-decoration: none;
 }
@@ -288,7 +288,7 @@ header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__bu
     background-color: #f6a71d;
 }
 
-header.lamond-menu .mobile .lamond-menu-dropdown-menu {
+.lamond-mobile-menu .lamond-menu-dropdown-menu {
     display: none;
 }
 
@@ -320,9 +320,10 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty {
     NAVIGATION - MOBILE
 \*------------------------------------*/
 
-header.lamond-menu .mobile {
-    position: absolute;
+.lamond-mobile-menu {
+    position: fixed;
     top: 0;
+    right: 0;
     padding: 15px;
     width: 220px;
     display: flex;
@@ -332,31 +333,33 @@ header.lamond-menu .mobile {
     box-sizing: border-box;
     background-color: #ffffff;
     box-shadow: 0 0 1.6rem rgba(0, 0, 0, .25);
+    z-index: 100;
 }
 
-header.lamond-menu .mobile {
-    right: -240px;
-    transition: right 300ms ease-out;
+.lamond-mobile-menu {
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
 }
 
-header.lamond-menu.menu-open .mobile {
-    right: 0px;
+.lamond-mobile-menu.menu-open {
+    transform: translateX(0%);
 }
 
-header.lamond-menu .mobile .close_panel {
+.lamond-mobile-menu .close_panel {
     text-align: right;
 }
 
-header.lamond-menu .mobile .close_panel i {
+.lamond-mobile-menu .close_panel i {
     font-size: 24px;
     margin: 0;
+    cursor: pointer;
 }
 
-header.lamond-menu nav.mobile-navbar {
+.lamond-mobile-menu nav.mobile-navbar {
     flex: 1 0 auto;
 }
 
-header.lamond-menu nav.mobile-navbar ul {
+.lamond-mobile-menu nav.mobile-navbar ul {
     text-transform: uppercase;
     list-style: none;
     display: flex;
@@ -365,68 +368,68 @@ header.lamond-menu nav.mobile-navbar ul {
     padding: 0;
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li {
+.lamond-mobile-menu nav.mobile-navbar>ul>li {
     margin: 0;
     display: flex;
     flex-direction: column;
     font-size: 12px;
 }
 
-header.lamond-menu nav.mobile-navbar ul li a {
+.lamond-mobile-menu nav.mobile-navbar ul li a {
     padding: 9px 0;
     border-bottom: 1px dotted rgba(90, 90, 90, 1);
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li>a {
+.lamond-mobile-menu nav.mobile-navbar>ul>li>a {
     color: #5a5a5a;
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li.menu-item-has-children {
+.lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children {
     overflow: hidden;
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li.menu-item-has-children ul {
+.lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children ul {
     max-height: 0;
     transition: max-height 300ms ease-out;
     transition-delay: 0;
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li.menu-item-has-children.expanded ul {
+.lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children.expanded ul {
     max-height: 500px;
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li.menu-item-has-children>a {
+.lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children>a {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li.menu-item-has-children,
-header.lamond-menu nav.mobile-navbar>ul>li.menu-item-has-children>a {
+.lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children,
+.lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children>a {
     cursor: pointer;
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li.menu-item-has-children>a {
+.lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children>a {
     padding-right: 15px;
 }
 
-header.lamond-menu nav.mobile-navbar>ul>li.menu-item-has-children>a:after {
+.lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children>a:after {
     font-family: 'LamondIcons';
     content: '\f078';
     padding-left: 5px;
 }
 
-header.lamond-menu nav.mobile-navbar li a:hover,
-header.lamond-menu nav.mobile-navbar li.current-menu-item>a,
-header.lamond-menu nav.mobile-navbar li.current-menu-parent>a {
+.lamond-mobile-menu nav.mobile-navbar li a:hover,
+.lamond-mobile-menu nav.mobile-navbar li.current-menu-item>a,
+.lamond-mobile-menu nav.mobile-navbar li.current-menu-parent>a {
     color: #bfcb52;
 }
 
-header.lamond-menu nav.mobile-navbar li ul {
+.lamond-mobile-menu nav.mobile-navbar li ul {
     padding-left: 15px;
 }
 
-header.lamond-menu nav.mobile-navbar li ul li a {
+.lamond-mobile-menu nav.mobile-navbar li ul li a {
     border-bottom: 1px dotted rgba(110, 110, 111, 1);
     display: flex;
     justify-content: space-between;
@@ -436,7 +439,7 @@ header.lamond-menu nav.mobile-navbar li ul li a {
     font-size: 11px;
 }
 
-header.lamond-menu nav.mobile-navbar li ul a:hover {
+.lamond-mobile-menu nav.mobile-navbar li ul a:hover {
     color: #bfcb52;
 }
 
@@ -446,17 +449,17 @@ header.lamond-menu nav.mobile-navbar li ul a:hover {
     opacity: 0.9;
 }
 
-header.lamond-menu .mobile .lamond-menu-minicart .lm-cart-counter {
+.lamond-mobile-menu .lamond-menu-minicart .lm-cart-counter {
     left: calc(50% + 2px);
 }
 
-header.lamond-menu .mobile .lamond-menu-minicart-text {
+.lamond-mobile-menu .lamond-menu-minicart-text {
     display: inline-block;
     padding-top: 6px;
     font-size: 0.8em;
 }
 
-header.lamond-menu .mobile .lamond-menu-minicart-icon-wrapper {
+.lamond-mobile-menu .lamond-menu-minicart-icon-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
