@@ -8,26 +8,18 @@ header.lamond-menu {
 
 header.lamond-menu .header-container {
     width: 100%;
-    background: #f3f1f1;
     box-shadow: 0 1px 10px -6px rgba(0, 0, 0, 0.42), 0 1px 10px 0 rgba(0, 0, 0, 0.12), 0 4px 5px -2px rgba(0, 0, 0, 0.1);
-    border-bottom: 1px solid #FDD2BB;
     transition: background 100ms linear;
 }
 
 header.lamond-menu .header-wrapper {
     width: 100%;
-    max-width: 1200px;
     padding: 0 15px;
     box-sizing: border-box;
-    height: 87px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-header.lamond-menu.header-transparent .header-wrapper {
-    height: 100px;
 }
 
 header.lamond-menu.header-transparent {
@@ -38,10 +30,6 @@ header.lamond-menu.header-transparent .header-container {
     background: transparent;
     box-shadow: none;
     border-bottom: 0;
-}
-
-header.lamond-menu.header-sticky .header-container {
-    background-color: #f3f1f1;
 }
 
 .admin-bar header.lamond-menu {
@@ -60,10 +48,6 @@ header.lamond-menu .title-logo {
     transition: width 100ms linear;
     height: 100px;
     padding: 10px 0;
-}
-
-header.lamond-menu .title-logo img {
-    height: 80px;
 }
 
 header.lamond-menu .title-logo.transparent {
@@ -125,7 +109,6 @@ header.lamond-menu nav.navbar ul {
 header.lamond-menu nav.navbar>ul>li {
     margin: 0;
     padding: 0;
-    height: 80px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -133,13 +116,7 @@ header.lamond-menu nav.navbar>ul>li {
 }
 
 header.lamond-menu nav.navbar>ul>li>a {
-    font-size: 16px;
-    color: #5a5a5a;
     padding: 0 12px;
-}
-
-header.lamond-menu.header-transparent nav.navbar>ul>li>a {
-    color: #ffffff;
 }
 
 header.lamond-menu nav.navbar>ul>li.menu-item-has-children,
@@ -160,16 +137,7 @@ header.lamond-menu nav.navbar>ul>li.menu-item-has-children>a:after {
     padding-left: 10px;
 }
 
-header.lamond-menu nav.navbar li a:hover,
-header.lamond-menu nav.navbar li:hover>a,
-header.lamond-menu nav.navbar li.current-menu-item>a,
-header.lamond-menu nav.navbar li.current-menu-parent>a,
-header.lamond-menu.header-transparent nav.navbar>ul>li>a:hover {
-    color: #bfcb52;
-}
-
 header.lamond-menu nav.navbar li ul {
-    border-top: 3px solid #bfcb52;
     top: 70px;
     left: 0;
     display: none;
@@ -183,8 +151,7 @@ header.lamond-menu nav.navbar li:last-child ul {
 }
 
 header.lamond-menu nav.navbar>ul>li:hover>ul {
-    display: block;
-    background: #656567;
+    display: block; 
 }
 
 header.lamond-menu nav.navbar li ul li {
@@ -193,39 +160,18 @@ header.lamond-menu nav.navbar li ul li {
 }
 
 header.lamond-menu nav.navbar li ul li a {
-    color: #c8c8cd;
-    border-bottom: 1px dotted rgba(110, 110, 111, 1);
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
     padding: 12px 15px 12px 0;
     white-space: initial;
-    line-height: 1.4;
-    font-size: 12px;
-}
-
-header.lamond-menu nav.navbar li ul a:hover {
-    color: #bfcb52;
 }
 
 /* MINI CART */
-
 header.lamond-menu .screen .lamond-menu-minicart {
     border-left: 1px solid #5a5a5a;
     padding: 0 15px;
-}
-
-header.lamond-menu .screen .lamond-menu-minicart > a {
-    color: #5a5a5a;
-}
-
-header.lamond-menu.header-transparent .screen .lamond-menu-minicart {
-    border-color: #f3f1f1;
-}
-
-header.lamond-menu.header-transparent .screen .lamond-menu-minicart > a {
-    color: #f3f1f1;
 }
 
 header.lamond-menu .lamond-menu-minicart-icon-wrapper i,
@@ -256,10 +202,10 @@ header.lamond-menu .screen .lamond-menu-dropdown-menu {
     display: none;
 }
 
+/*  CART HOVER CONTENT PANEL */
 header.lamond-menu .screen .lamond-menu-dropdown-menu-panel {
     width: 220px;
     padding: 15px;
-    background-color: #f2f2f2;
     box-shadow: 0 0 1.6rem rgba(0, 0, 0, .25);
 }
 
@@ -276,37 +222,25 @@ header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__bu
 
 header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a {
     width: 100%;
-    background-color: #a4b01e;
     text-align: center;
-    font-weight: bold;
-    font-size: 0.8em;
 }
 
 header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a:hover {
     opacity: 0.9;
 }
 
-header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a.checkout {
-    background-color: #f6a71d;
-}
-
 .lamond-mobile-menu .lamond-menu-dropdown-menu {
     display: none;
 }
 
+/*  CART COUNTER */
 header.lamond-menu .lamond-menu-minicart .lm-cart-counter, 
 .lamond-mobile-menu .lamond-menu-minicart .lm-cart-counter {
     display: inline-block;
     position: absolute;
     top: 0;
     border-radius: 50%;
-    font-size: 0.8em;
-    line-height: 1.2em;
     text-align: center;
-    width: 16px;
-    height: 16px;
-    color: #ffffff;
-    background-color: #a4b01e;
 }
 
 header.lamond-menu .screen .lamond-menu-minicart .lm-cart-counter {
@@ -336,7 +270,6 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty,
     gap: 10px;
     overflow-y: auto;
     box-sizing: border-box;
-    background-color: #ffffff;
     box-shadow: 0 0 1.6rem rgba(0, 0, 0, .25);
     z-index: 100;
 }
@@ -354,7 +287,6 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty,
 }
 
 .lamond-mobile-menu .close_panel i {
-    font-size: 24px;
     margin: 0;
     cursor: pointer;
 }
@@ -381,11 +313,6 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty,
 
 .lamond-mobile-menu nav.mobile-navbar ul li a {
     padding: 9px 0;
-    border-bottom: 1px dotted rgba(90, 90, 90, 1);
-}
-
-.lamond-mobile-menu nav.mobile-navbar>ul>li>a {
-    color: #5a5a5a;
 }
 
 .lamond-mobile-menu nav.mobile-navbar>ul>li.menu-item-has-children {
@@ -423,28 +350,15 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty,
     padding-left: 5px;
 }
 
-.lamond-mobile-menu nav.mobile-navbar li a:hover,
-.lamond-mobile-menu nav.mobile-navbar li.current-menu-item>a,
-.lamond-mobile-menu nav.mobile-navbar li.current-menu-parent>a {
-    color: #bfcb52;
-}
-
 .lamond-mobile-menu nav.mobile-navbar li ul {
     padding-left: 15px;
 }
 
 .lamond-mobile-menu nav.mobile-navbar li ul li a {
-    border-bottom: 1px dotted rgba(110, 110, 111, 1);
     display: flex;
     justify-content: space-between;
     align-items: center;
     white-space: initial;
-    line-height: 1.4;
-    font-size: 11px;
-}
-
-.lamond-mobile-menu nav.mobile-navbar li ul a:hover {
-    color: #bfcb52;
 }
 
 .lamond-menu-minicart a:hover {
@@ -476,14 +390,8 @@ header.lamond-menu .close_panel i {
 /* ---------------------------------------------  */
 
 header.lamond-menu .nav_more {
-    font-size: 24px;
-    color: #686868;
     display: none;
     cursor: pointer;
-}
-
-header.lamond-menu.header-transparent .nav_more {
-    color: #ffffff;
 }
 
 @media screen and (max-width: 767px) {

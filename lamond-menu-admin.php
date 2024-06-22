@@ -54,7 +54,19 @@ if (!class_exists('LaMondMenuAdmin')) {
         {
             wp_enqueue_media();
 
-            lamond_menu_admin_page();
+            $custom_css = $this->loadCustomCss();
+            $display_cart = get_option('lamond_menu_display_cart');
+
+            lamond_menu_admin_page($custom_css, $display_cart);
+        }
+
+        private function loadCustomCss() {
+            $custom_css = get_option('lamond_menu_custom_css');
+            if (empty($custom_css)) {
+                $custom_css = file_get_contents(LAMOND_MENU_DIR . 'assets/css/lamond-default-custom-styles.css');
+            }
+
+            return $custom_css;
         }
 
         public function after_form_submit()
@@ -71,7 +83,53 @@ if (!class_exists('LaMondMenuAdmin')) {
                 update_option('lamond_menu_logo_sticky_id', absint($_POST['logo_sticky_attachment_id']));
             endif;
 
+            update_option('lamond_menu_custom_css', $_POST['custom_css']);
+            update_option('lamond_menu_custom_css_min', $this->minifyCss($this->addOverrideClass($_POST['custom_css'])));
+            update_option('lamond_menu_display_cart', $_POST['display_cart']);
+
             wp_redirect(admin_url('admin.php?page=lamond-menu-plugin'));
+        }
+
+        private function minifyCSS($css) {
+            // Remove comments
+            $css = preg_replace('!/\*.*?\*/!s', '', $css);
+            $css = preg_replace('/\n\s*\n/', "\n", $css);
+        
+            // Remove spaces around symbols
+            $css = preg_replace('/\s*([{}|:;,])\s*/', '$1', $css);
+        
+            // Remove unnecessary spaces
+            $css = preg_replace('/\s\s+(.*)/', '$1', $css);
+        
+            // Remove the last semicolon in a block
+            $css = preg_replace('/;}/', '}', $css);
+        
+            // Remove whitespace at the beginning and end of the file
+            $css = trim($css);
+        
+            return $css;
+        }
+
+        private function addOverrideClass($css) {
+            // Regular expression to match .lamond-menu and .lamond-mobile-menu selectors
+            // Ensure that they are followed by a non-word character, space, or end of line
+            $pattern = '/(\.lamond-menu(\s|[,{]))|(\.lamond-mobile-menu(\s|[,{]))/';
+        
+            // Callback function to add the .override class specifier
+            $callback = function ($matches) {
+                // Add .override to each matched selector and include the trailing space or punctuation
+                if (!empty($matches[1])) {
+                    return '.lamond-menu.override' . substr($matches[2], -1);
+                } elseif (!empty($matches[3])) {
+                    return '.lamond-mobile-menu.override' . substr($matches[4], -1);
+                }
+                return $matches[0];
+            };
+        
+            // Apply the regular expression and callback to the CSS
+            $css = preg_replace_callback($pattern, $callback, $css);
+        
+            return $css;
         }
 
         private function logo_params($post_id)

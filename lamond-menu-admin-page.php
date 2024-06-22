@@ -1,5 +1,5 @@
 <?php
-function lamond_menu_admin_page()
+function lamond_menu_admin_page($custom_css, $display_cart)
 {
 	?>
 	<div class="lamond-menu-homescreen">
@@ -39,6 +39,20 @@ function lamond_menu_admin_page()
 									value="<?php _e('Upload logo sticky'); ?>" />
 								<input type='hidden' name='logo_sticky_attachment_id' id='logo_sticky_attachment_id'
 									value=''>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">Custom CSS</th>
+							<td>
+							<textarea name="custom_css" rows="30" cols="50" class="large-text"><?php echo esc_textarea($custom_css)?></textarea>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">Display woocommerce cart</th>
+							<td>
+							<input type="checkbox" name="display_cart" value="1" <?php echo checked(1, $display_cart, false); ?>>
 							</td>
 						</tr>
 					</tbody>
