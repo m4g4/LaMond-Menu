@@ -295,12 +295,35 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty,
 }
 
 .lamond-mobile-menu .close_panel {
-    text-align: right;
+    width: 100%;
+    display: flex;
+    justify-content: right;
 }
 
-.lamond-mobile-menu .close_panel i {
-    margin: 0;
+.lamond-mobile-menu .close_panel .close_icon {
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 24px;
+    height: 24px;
+}
+
+.lamond-mobile-menu .close_panel .bar {
+    width: 24px;
+    height: 3px;
+    background-color: #5a5a5a;
+    border-radius: 2px;
+}
+
+.lamond-mobile-menu .close_panel .b1 {
+    rotate: 45deg;
+    translate: 0 6px;
+}
+
+.lamond-mobile-menu .close_panel .b2 {
+    rotate: -45deg;
+    translate: 0 -6px;
 }
 
 .lamond-mobile-menu nav.mobile-navbar {
@@ -599,4 +622,34 @@ header.lamond-menu .nav_more {
   .animate__fadeInUp {
     -webkit-animation-name: fadeInUp;
     animation-name: fadeInUp;
+  }
+  @-webkit-keyframes fadeInDown {
+    from {
+      opacity: 0;
+      -webkit-transform: translate3d(0, -100%, 0);
+      transform: translate3d(0, -100%, 0);
+    }
+  
+    to {
+      opacity: 1;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      -webkit-transform: translate3d(0, -100%, 0);
+      transform: translate3d(0, -100%, 0);
+    }
+  
+    to {
+      opacity: 1;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  .animate__fadeInDown {
+    -webkit-animation-name: fadeInDown;
+    animation-name: fadeInDown;
   }

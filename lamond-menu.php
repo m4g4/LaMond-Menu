@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
-define('PLUGIN_VERSION', '3.3.0');
+define('PLUGIN_VERSION', '3.4.0');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -125,7 +125,7 @@ if (!class_exists('LaMondMenu')) {
 				</div>
 			</header>
 			<div class="lamond-mobile-menu override">
-				<div class="close_panel"><i class="icon close"></i></div>
+				<div class="close_panel"><div class="close_icon"><div class="bar b1"></div><div class="bar b2"></div></div></div>
 				<?php $this->navigation("mobile-navbar"); ?>
 				<?php 
 					if (get_option('lamond_menu_display_cart')) {
