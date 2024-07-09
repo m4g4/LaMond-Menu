@@ -14,6 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
+define('PLUGIN_VERSION', '3.3.0');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -40,17 +41,17 @@ if (!class_exists('LaMondMenu')) {
 
 		public function enqueue_styles()
 		{
-			wp_enqueue_style('lamond-menu', plugins_url('assets/css/lamond-menu.min.css', __FILE__), array(), '3.1.0');
-			wp_enqueue_style('lamond-menu-icons', plugins_url('assets/css/lamond-menu-icon.min.css', __FILE__), array(), '2.6.0');
+			wp_enqueue_style('lamond-menu', plugins_url('assets/css/lamond-menu.min.css', __FILE__), array(), PLUGIN_VERSION);
+			wp_enqueue_style('lamond-menu-icons', plugins_url('assets/css/lamond-menu-icon.min.css', __FILE__), array(), PLUGIN_VERSION);
 
 			if (empty(get_option('lamond_menu_custom_css_min'))) {
-				wp_enqueue_style('lamond-menu-default-styles', plugins_url('assets/css/lamond-default-custom-styles.css', __FILE__), array(), '1.0.0');
+				wp_enqueue_style('lamond-menu-default-styles', plugins_url('assets/css/lamond-default-custom-styles.css', __FILE__), array(), PLUGIN_VERSION);
 			}
 		}
 
 		public function enqueue_scripts()
 		{
-			wp_enqueue_script('lamond-menu', plugins_url('assets/js/lamond-menu.min.js', __FILE__), array('jquery'), '3.0.0', true);
+			wp_enqueue_script('lamond-menu', plugins_url('assets/js/lamond-menu.min.js', __FILE__), array('jquery'), PLUGIN_VERSION, true);
 		}
 
 		public function navigation($menu_class)
@@ -80,6 +81,7 @@ if (!class_exists('LaMondMenu')) {
 		{
 			$logo_tr_id = get_option('lamond_menu_logo_transparent_id');
 			$logo_sticky_id = get_option('lamond_menu_logo_sticky_id');
+			$image_logo = get_option('lamond_menu_image_logo');
 
 			if (is_front_page()) {
 				$header_classes = 'header-transparent';
@@ -88,13 +90,26 @@ if (!class_exists('LaMondMenu')) {
 			}
 
 			?>
+			<div class="lamond-menu-margin"></div>
 			<header class="lamond-menu override <?php echo esc_attr($header_classes); ?>">
 				<div class="header-container">
 					<div class="header-wrapper">
 						<div class="headlink">
-							<a href="<?php echo home_url(); ?>">
-								<?php echo $this->get_logo($logo_tr_id, 'transparent'); ?>
-								<?php echo $this->get_logo($logo_sticky_id, 'sticky'); ?>
+							<a href="<?php echo home_url(); ?>" class="lamond-menu-home-link">
+
+								<?php 
+									if ($image_logo) {
+										echo $this->get_logo($logo_tr_id, 'transparent');
+										echo $this->get_logo($logo_sticky_id, 'sticky');
+									} else {
+										?>
+										<div class="lamond-menu-title">
+                            				<div class="lamond-menu-header"><?php echo get_option('lamond_menu_logo_header'); ?></div>
+                            				<div class="lamond-menu-description"><?php echo get_option('lamond_menu_logo_description'); ?></div>
+            	    					</div>
+										<?php
+									}
+								 ?>
 							</a>
 						</div>
 						<div class="screen">
@@ -119,10 +134,10 @@ if (!class_exists('LaMondMenu')) {
 				?>
 			</div>
 			<style>
-				<?php 
+				<?php
 					$custom_css = get_option('lamond_menu_custom_css_min');
 					if(!empty($custom_css)) {
-						echo $custom_css;
+						echo stripslashes($custom_css);
 					}
 				?>
 			</style>

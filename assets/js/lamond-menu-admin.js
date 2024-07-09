@@ -1,15 +1,15 @@
 jQuery(document).ready(function ($) {
 
     var logo_transparent = {
-        preview_sel: '#logo-transparent-preview',
-        attach_sel: '#logo_transparent_attachment_id',
-        path_sel: '#logo-transparent-path'
+        preview_sel: '#lamond-menu-logo-transparent-preview',
+        attach_sel: '#lamond-menu-logo_transparent_attachment_id',
+        path_sel: '#lamond-menu-logo-transparent-path'
     };
 
     var logo_sticky = {
-        preview_sel: '#logo-sticky-preview',
-        attach_sel: '#logo_sticky_attachment_id',
-        path_sel: '#logo-sticky-path'
+        preview_sel: '#lamond-menu-logo-sticky-preview',
+        attach_sel: '#lamond-menu-logo_sticky_attachment_id',
+        path_sel: '#lamond-menu-logo-sticky-path'
     };
 
     var file_frame;
@@ -72,8 +72,20 @@ jQuery(document).ready(function ($) {
         });
     });
 
-    // Restore the main ID when the add media button is pressed
-    //jQuery( 'a.add_media' ).on( 'click', function() {
-    //    wp.media.model.settings.post.id = wp_media_post_id;
-    //});
+    function logoToggle() {
+        var value = $('#image_logo_toggle').is(':checked');
+
+        $('#upload_logo_transparent_button').prop('disabled', !value);
+        $('#upload_logo_sticky_button').prop('disabled', !value);
+        $('#logo_header').prop('disabled', value);
+        $('#logo_description').prop('disabled', value);
+    }
+
+    logoToggle();
+
+    $('#image_logo_toggle').on('change', function () {
+        logoToggle();
+    });
+
+
 });

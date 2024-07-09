@@ -10,6 +10,11 @@ header.lamond-menu .header-wrapper {
 	height: 87px;
 }
 
+/* Margin element on non-body pages. Has to be the same as previous height. */
+body:not(.home) .lamond-menu-margin {
+    height: 87px;
+}
+
 /* Header transparent height */
 header.lamond-menu.header-transparent .header-wrapper {
     height: 100px;
@@ -53,6 +58,7 @@ header.lamond-menu.header-transparent nav.navbar>ul>li>a:hover {
 /* Sub-menu styles */
 header.lamond-menu nav.navbar li ul {
 	background: #656567;
+    box-shadow: 0 1px 10px -6px rgba(0, 0, 0, .42), 0 1px 10px 0 rgba(0, 0, 0, .12), 0 4px 5px -2px rgba(0, 0, 0, .1);
     border-top: 3px solid #bfcb52;
 }
 

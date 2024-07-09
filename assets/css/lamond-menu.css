@@ -1,3 +1,16 @@
+header:not(.lamond-menu) {
+    display: none;
+}
+
+a.lamond-menu-home-link:hover {
+    opacity: 0.8;
+    text-decoration: none;
+}
+
+.lamond-menu-margin {
+    clear: both;
+}
+
 header.lamond-menu {
     width: 100%;
     position: fixed;
@@ -127,7 +140,7 @@ header.lamond-menu nav.navbar>ul>li.menu-item-has-children>a {
 header.lamond-menu nav.navbar>ul>li.menu-item-has-children>a {
     padding-right: 15px;
     display: inline-flex;
-    align-items: flex-start;
+    align-items: center;
 }
 
 header.lamond-menu nav.navbar>ul>li.menu-item-has-children>a:after {
@@ -155,7 +168,6 @@ header.lamond-menu nav.navbar>ul>li:hover>ul {
 }
 
 header.lamond-menu nav.navbar li ul li {
-    padding: 0 15px;
     width: 230px;
 }
 
@@ -164,7 +176,7 @@ header.lamond-menu nav.navbar li ul li a {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    padding: 12px 15px 12px 0;
+    padding: 12px 15px 12px 15px;
     white-space: initial;
 }
 
