@@ -57,14 +57,14 @@ function lamond_menu_admin_page()
 						<tr>
 							<th scope="row">Logo header</th>
 							<td>
-								<input id="logo_header" type="text" name="logo_header" value="<?php echo $logo_header ?>">
+								<input id="logo_header" type="text" name="lamond_menu_logo_header" value="<?php echo $logo_header ?>">
 							</td>
 						</tr>
 
 						<tr>
 							<th scope="row">Logo description</th>
 							<td>
-								<input id="logo_description" type="text" name="logo_description" value="<?php echo $logo_description ?>">
+								<input id="logo_description" type="text" name="lamond_menu_logo_description" value="<?php echo $logo_description ?>">
 							</td>
 						</tr>
 

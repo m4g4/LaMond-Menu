@@ -79,9 +79,9 @@ if (!class_exists('LaMondMenuAdmin')) {
             update_option('lamond_menu_custom_css_min', $this->minifyCss($this->addOverrideClass($_POST['custom_css'])));
             update_option('lamond_menu_display_cart', $_POST['display_cart']);
 
-            update_option('lamond_menu_image_logo', $_POST['image_logo_toggle']);
-            update_option('lamond_menu_logo_header', $_POST['logo_header']);
-            update_option('lamond_menu_logo_description', $_POST['logo_description']);
+            update_option('lamond_menu_image_logo', $_POST['lamond_menu_image_logo']);
+            update_option('lamond_menu_logo_header', $_POST['lamond_menu_logo_header']);
+            update_option('lamond_menu_logo_description', $_POST['lamond_menu_logo_description']);
 
             wp_redirect(admin_url('admin.php?page=lamond-menu-plugin'));
         }
