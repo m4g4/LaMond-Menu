@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
-define('PLUGIN_VERSION', '3.4.0');
+define('PLUGIN_VERSION', '3.5.0');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -112,15 +112,17 @@ if (!class_exists('LaMondMenu')) {
 								 ?>
 							</a>
 						</div>
-						<div class="screen">
-							<?php $this->navigation("navbar"); ?>
+						<div class="right-side">
+							<div class="screen">
+								<?php $this->navigation("navbar"); ?>
+							</div>
 							<?php 
 								if (get_option('lamond_menu_display_cart')) {
-									echo get_woocommerce_minicart(); 
+									echo get_woocommerce_minicart("screen-menu"); 
 								}
 							?>
+							<div class="nav_more"><i class="icon bars"></i></div>
 						</div>
-						<div class="nav_more"><i class="icon bars"></i></div>
 					</div>
 				</div>
 			</header>
@@ -129,7 +131,7 @@ if (!class_exists('LaMondMenu')) {
 				<?php $this->navigation("mobile-navbar"); ?>
 				<?php 
 					if (get_option('lamond_menu_display_cart')) {
-						echo get_woocommerce_minicart(); 
+						echo get_woocommerce_minicart("mobile-menu"); 
 					}
 				?>
 			</div>

@@ -35,6 +35,12 @@ header.lamond-menu .header-wrapper {
     align-items: center;
 }
 
+header.lamond-menu .header-wrapper .right-side {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
 header.lamond-menu.header-transparent {
     position: absolute;
 }
@@ -181,9 +187,16 @@ header.lamond-menu nav.navbar li ul li a {
 }
 
 /* MINI CART */
-header.lamond-menu .screen .lamond-menu-minicart {
+header.lamond-menu .lamond-menu-minicart.screen-menu {
     border-left: 1px solid #5a5a5a;
     padding: 0 15px;
+}
+
+@media screen and (max-width: 767px) {
+    header.lamond-menu .lamond-menu-minicart.screen-menu {
+        border-left: 0;
+        border-right: 1px solid #5a5a5a;
+    }
 }
 
 header.lamond-menu .lamond-menu-minicart-icon-wrapper i,
@@ -197,16 +210,16 @@ header.lamond-menu .lamond-menu-minicart,
     position: relative;
 }
 
-header.lamond-menu .screen .lamond-menu-minicart:hover .lamond-menu-dropdown-menu,
-header.lamond-menu .screen .lamond-menu-dropdown-menu:hover {
+header.lamond-menu .lamond-menu-minicart.screen-menu:hover .lamond-menu-dropdown-menu,
+header.lamond-menu .lamond-menu-dropdown-menu.screen-menu:hover {
     display: block;
 }
 
-header.lamond-menu .screen .lamond-menu-minicart-text {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-minicart-text {
     display: none;
 }
 
-header.lamond-menu .screen .lamond-menu-dropdown-menu {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu {
     position: absolute;
     right: 0;
     top: 30px;
@@ -215,29 +228,29 @@ header.lamond-menu .screen .lamond-menu-dropdown-menu {
 }
 
 /*  CART HOVER CONTENT PANEL */
-header.lamond-menu .screen .lamond-menu-dropdown-menu-panel {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu-panel {
     width: 220px;
     padding: 15px;
     box-shadow: 0 0 1.6rem rgba(0, 0, 0, .25);
 }
 
-header.lamond-menu .screen .lamond-menu-dropdown-menu .remove_from_cart_button {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu .remove_from_cart_button {
     display: none !important;
     /* :( */
 }
 
-header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a {
     width: 100%;
     text-align: center;
 }
 
-header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a:hover {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a:hover {
     opacity: 0.9;
 }
 
@@ -255,7 +268,7 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter,
     text-align: center;
 }
 
-header.lamond-menu .screen .lamond-menu-minicart .lm-cart-counter {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lm-cart-counter {
     right: 10px;
 }
 

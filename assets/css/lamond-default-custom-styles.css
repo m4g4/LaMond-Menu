@@ -76,22 +76,22 @@ header.lamond-menu nav.navbar li ul a:hover {
 }
 
 /* Color of the cart on sticky menu */
-header.lamond-menu .screen .lamond-menu-minicart > a {
+header.lamond-menu .lamond-menu-minicart.screen-menu > a {
     color: #5a5a5a;
 }
 
 /* Left divider between menu and the cart */
-header.lamond-menu.header-transparent .screen .lamond-menu-minicart {
+header.lamond-menu.header-transparent .lamond-menu-minicart.screen-menu {
     border-color: #f3f1f1;
 }
 
 /* Color of the cart on transparent menu */
-header.lamond-menu.header-transparent .screen .lamond-menu-minicart > a {
+header.lamond-menu.header-transparent .lamond-menu-minicart.screen-menu > a {
     color: #f3f1f1;
 }
 
 /* Cart hovered content panel */
-header.lamond-menu .screen .lamond-menu-dropdown-menu-panel {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu-panel {
 	background-color: #f2f2f2;
 }
 
@@ -145,7 +145,7 @@ header.lamond-menu.header-transparent .nav_more {
 header.lamond-menu .lamond-menu-minicart .lm-cart-counter, 
 .lamond-mobile-menu .lamond-menu-minicart .lm-cart-counter {
     font-size: 0.8em;
-    line-height: 1.2em;
+    line-height: 1.1em;
     width: 16px;
     height: 16px;
     color: #ffffff;
@@ -153,15 +153,15 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter,
 }
 
 /* MINICART CONTENT PANEL */
-header.lamond-menu .screen .lamond-menu-dropdown-menu-panel {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu-panel {
     background-color: #f2f2f2;
 }
 
-header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a.checkout {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a.checkout {
     background-color: #f6a71d;
 }
 
-header.lamond-menu .screen .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a {
+header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu .woocommerce-mini-cart__buttons a {
     background-color: #a4b01e;
     font-weight: bold;
     font-size: 0.8em;

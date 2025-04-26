@@ -1,5 +1,5 @@
 <?php
-function get_woocommerce_minicart()
+function get_woocommerce_minicart($class = '')
 {
     global $woocommerce;
 
@@ -9,7 +9,7 @@ function get_woocommerce_minicart()
     }
 
     $output_html = '';
-    $output_html .= '<div class="lamond-menu-minicart">';
+    $output_html .= '<div class="lamond-menu-minicart '.$class.'">';
     $output_html .= '<a href="' . get_permalink(wc_get_page_id('cart')) . '"
 										   class="lamond-menu-minicart-link">
 											<div class="lamond-menu-minicart-icon-wrapper">
