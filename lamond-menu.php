@@ -41,7 +41,7 @@ if (!class_exists('LaMondMenu')) {
 
 		public function enqueue_styles()
 		{
-			wp_enqueue_style('lamond-menu', plugins_url('assets/css/lamond-menu.min.css', __FILE__), array(), PLUGIN_VERSION);
+			wp_enqueue_style('lamond-menu', plugins_url('assets/css/lamond-menu-'.PLUGIN_VERSION.'.min.css', __FILE__), array(), PLUGIN_VERSION);
 			wp_enqueue_style('lamond-menu-icons', plugins_url('assets/css/lamond-menu-icon.min.css', __FILE__), array(), PLUGIN_VERSION);
 
 			if (empty(get_option('lamond_menu_custom_css_min'))) {
@@ -51,7 +51,7 @@ if (!class_exists('LaMondMenu')) {
 
 		public function enqueue_scripts()
 		{
-			wp_enqueue_script('lamond-menu', plugins_url('assets/js/lamond-menu.min.js', __FILE__), array('jquery'), PLUGIN_VERSION, true);
+			wp_enqueue_script('lamond-menu', plugins_url('assets/js/lamond-menu-'.PLUGIN_VERSION.'.min.js', __FILE__), array('jquery'), PLUGIN_VERSION, true);
 		}
 
 		public function navigation($menu_class)
