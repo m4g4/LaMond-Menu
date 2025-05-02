@@ -75,18 +75,22 @@ header.lamond-menu nav.navbar li ul a:hover {
     color: #bfcb52;
 }
 
-/* Color of the cart on sticky menu */
-header.lamond-menu .lamond-menu-minicart.screen-menu > a {
+/* Color of the icons on sticky menu */
+header.lamond-menu .lamond-menu-icons > div > a {
     color: #5a5a5a;
 }
 
+header.lamond-menu .lamond-menu-icons div.lamond-menu-user-login a:hover {
+    color: #bfcb52;
+}
+
 /* Left divider between menu and the cart */
-header.lamond-menu.header-transparent .lamond-menu-minicart.screen-menu {
+header.lamond-menu.header-transparent .lamond-menu-icons {
     border-color: #f3f1f1;
 }
 
-/* Color of the cart on transparent menu */
-header.lamond-menu.header-transparent .lamond-menu-minicart.screen-menu > a {
+/* Color of the icons on transparent menu */
+header.lamond-menu.header-transparent .lamond-menu-icons > div > a {
     color: #f3f1f1;
 }
 
@@ -139,6 +143,10 @@ header.lamond-menu .nav_more {
 /* Color of the hamburger icon in transparent mode */
 header.lamond-menu.header-transparent .nav_more {
     color: #ffffff;
+}
+
+.lamond-mobile-menu .lamond-menu-icons a:hover {
+    color: inherit;
 }
 
 /*  Cart counter */

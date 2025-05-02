@@ -1,5 +1,5 @@
 <?php
-function get_woocommerce_minicart($class = '')
+function lamond_menu_get_woocommerce_minicart($class = '')
 {
     global $woocommerce;
 
@@ -61,5 +61,22 @@ function get_woocommerce_minicart($class = '')
 									';
 
                                     return $output_html;
+}
+
+function lamond_menu_get_user_login_icon($class = '') {
+    $login_page_id = get_option('lamond_menu_user_login_page');
+    if (empty($login_page_id)) {
+        return '';
+    }
+
+    return 
+    '<div class="lamond-menu-user-login '.$class.'" title="'.esc_html__('Môj účet', 'lamond-menu').'">
+        <a href="' . get_permalink($login_page_id) . '" class="lamond-menu-user-login-link">
+		    <div class="lamond-menu-user-login-icon-wrapper">
+			    <i class="shopping user-logon icon"></i>
+			    <span class="lamond-menu-user-login-text">'. esc_html__('Môj účet', 'lamond-menu') /* TODO translate */. '</span>
+            </div>
+        </a>
+     </div>';
 }
 ?>

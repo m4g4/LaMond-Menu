@@ -22,12 +22,12 @@ if (!class_exists('LaMondMenuAdmin')) {
 
         public function enqueue_admin_styles()
         {
-            wp_enqueue_style('lamond-menu-admin', plugins_url('assets/css/lamond-menu-admin.min.css', __FILE__), array(), PLUGIN_VERSION);
+            wp_enqueue_style('lamond-menu-admin', plugins_url('assets/css/lamond-menu-admin-'.LAMOND_MENU_PLUGIN_VERSION.'.min.css', __FILE__), array(), LAMOND_MENU_PLUGIN_VERSION);
         }
 
         public function enqueue_admin_scripts()
         {
-            wp_enqueue_script('lamond-menu-admin', plugins_url('assets/js/lamond-menu-admin.min.js', __FILE__), array('jquery'), PLUGIN_VERSION, true);
+            wp_enqueue_script('lamond-menu-admin', plugins_url('assets/js/lamond-menu-admin-'.LAMOND_MENU_PLUGIN_VERSION.'.min.js', __FILE__), array('jquery'), LAMOND_MENU_PLUGIN_VERSION, true);
 
             wp_localize_script(
                 'lamond-menu-admin',
@@ -77,11 +77,13 @@ if (!class_exists('LaMondMenuAdmin')) {
 
             update_option('lamond_menu_custom_css', $_POST['custom_css']);
             update_option('lamond_menu_custom_css_min', $this->minifyCss($this->addOverrideClass($_POST['custom_css'])));
-            update_option('lamond_menu_display_cart', $_POST['display_cart']);
+            update_option('lamond_menu_display_cart', $_POST['lamond_menu_display_cart']);
 
             update_option('lamond_menu_image_logo', $_POST['lamond_menu_image_logo']);
             update_option('lamond_menu_logo_header', $_POST['lamond_menu_logo_header']);
             update_option('lamond_menu_logo_description', $_POST['lamond_menu_logo_description']);
+            update_option('lamond_menu_display_user_login', $_POST['lamond_menu_display_user_login']);
+            update_option('lamond_menu_user_login_page', $_POST['lamond_menu_user_login_page']);
 
             wp_redirect(admin_url('admin.php?page=lamond-menu-plugin'));
         }

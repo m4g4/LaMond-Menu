@@ -82,14 +82,14 @@
             $('.lamond-mobile-menu').addClass('menu-open');
             $('.lamond-mobile-menu .close_icon').addClass('animate__animated animate__fadeInRight');
             $('.lamond-mobile-menu .mobile-navbar').addClass('animate__animated animate__fadeInRight');
-            $('.lamond-mobile-menu .lamond-menu-minicart').addClass('animate__animated animate__fadeInUp');
+            $('.lamond-mobile-menu .lamond-menu-icons').addClass('animate__animated animate__fadeInUp');
         },
 
         'closeMobileMenu': function () {
             $('.lamond-mobile-menu').removeClass('menu-open');
             $('.lamond-mobile-menu .close_icon').removeClass('animate__animated animate__fadeInRight');
             $('.lamond-mobile-menu .mobile-navbar').removeClass('animate__animated animate__fadeInRight');
-            $('.lamond-mobile-menu .lamond-menu-minicart').removeClass('animate__animated animate__fadeInUp');
+            $('.lamond-mobile-menu .lamond-menu-icons').removeClass('animate__animated animate__fadeInUp');
         },
 
         'attachScrollNavbarTransparency': function () {

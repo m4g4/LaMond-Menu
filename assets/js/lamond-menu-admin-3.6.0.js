@@ -87,5 +87,8 @@ jQuery(document).ready(function ($) {
         logoToggle();
     });
 
-
+    $('#lamond_menu_display_user_login').on('click', function (event) {
+        $('#lamond_menu_user_login_page').prop('disabled', !$(this).is(':checked'));
+    });
+    $('#lamond_menu_user_login_page').prop('disabled', !$('#lamond_menu_display_user_login').is(':checked'));
 });
