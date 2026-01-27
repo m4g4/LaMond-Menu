@@ -15,7 +15,7 @@ function lamond_menu_get_woocommerce_minicart($class = '')
 											<div class="lamond-menu-minicart-icon-wrapper">
 												<i class="shopping bag2 icon"></i>
 												<span class="lamond-menu-minicart-text">'
-        . esc_html__('Košík', 'lamond-menu') . // TODO translate
+        . esc_html__('Shopping Cart', 'lamond-menu') .
         '</span>'
         . lamond_menu_woocommerce_mini_cart_counter($qty) .
         '</div>
@@ -70,11 +70,11 @@ function lamond_menu_get_user_login_icon($class = '') {
     }
 
     return 
-    '<div class="lamond-menu-user-login '.$class.'" title="'.esc_html__('Môj účet', 'lamond-menu').'">
+    '<div class="lamond-menu-user-login '.$class.'" title="'.esc_html__('My Account', 'lamond-menu').'">
         <a href="' . get_permalink($login_page_id) . '" class="lamond-menu-user-login-link">
 		    <div class="lamond-menu-user-login-icon-wrapper">
 			    <i class="shopping user-logon icon"></i>
-			    <span class="lamond-menu-user-login-text">'. esc_html__('Môj účet', 'lamond-menu') /* TODO translate */. '</span>
+			    <span class="lamond-menu-user-login-text">'. esc_html__('My Account', 'lamond-menu') . '</span>
             </div>
         </a>
      </div>';

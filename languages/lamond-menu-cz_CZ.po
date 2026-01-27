@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: LaMond Menu 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-09 19:02+0200\n"
+"PO-Revision-Date: 2025-10-09 19:22+0200\n"
+"Last-Translator: \n"
+"Language-Team: Czech\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.7\n"
+
+#: lamond-menu-admin-page.php:24
+msgid "Use image logo"
+msgstr "Použít obrázkové logo"
+
+#: lamond-menu-admin-page.php:24
+msgid "Either image logo or text logo can be used."
+msgstr "Lze použít buď obrázkové logo nebo textové logo."
+
+#: lamond-menu-admin-page.php:30 lamond-menu-admin-page.php:45
+msgid "Logo transparent"
+msgstr "Průhledné logo"
+
+#: lamond-menu-admin-page.php:38
+msgid "Upload logo transparent"
+msgstr "Nahrát průhledné logo"
+
+#: lamond-menu-admin-page.php:53
+msgid "Upload logo sticky"
+msgstr "Nahrát pevné logo"
+
+#: lamond-menu-admin-page.php:60
+msgid "Logo header"
+msgstr "Hlavička loga"
+
+#: lamond-menu-admin-page.php:67
+msgid "Logo description"
+msgstr "Popis loga"
+
+#: lamond-menu-admin-page.php:74
+msgid "Custom CSS"
+msgstr "Vlastní CSS"
+
+#: lamond-menu-admin-page.php:81
+msgid "Display woocommerce cart"
+msgstr "Zobrazit košík WooCommerce"
+
+#: lamond-menu-admin-page.php:87
+msgid "Display user login icon"
+msgstr "Zobrazit ikonu přihlášení uživatele"
+
+#: lamond-menu-admin-page.php:93
+msgid "User login page"
+msgstr "Stránka přihlášení uživatele"
+
+#: lamond-menu-admin-page.php:101
+msgid "Save settings"
+msgstr "Uložit nastavení"
+
+#: lamond-menu-mini-cart.php:18
+msgid "Shopping Cart"
+msgstr "Košík"
+
+#: lamond-menu-mini-cart.php:73 lamond-menu-mini-cart.php:77
+msgid "My Account"
+msgstr "Můj účet"
+
+#: lamond-menu.php:41 lamond-menu.php:49
+msgid "LaMond menu"
+msgstr "LaMond menu"

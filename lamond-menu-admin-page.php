@@ -21,13 +21,13 @@ function lamond_menu_admin_page()
 				<table class="form-table">
 					<tbody>
 						<tr>
-							<th scope="row">Use image logo<br/><i>Either image logo or text logo can be used.</i></th>
+							<th scope="row"><?php _e('Use image logo', 'lamond-menu'); ?><br/><i><?php _e('Either image logo or text logo can be used.', 'lamond-menu'); ?></i></th>
 							<td>
 								<input id="image_logo_toggle" type="checkbox" name="lamond_menu_image_logo" value="1" <?php echo checked(1, $image_logo, false); ?>>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row">Logo transparent</th>
+							<th scope="row"><?php _e('Logo transparent', 'lamond-menu'); ?></th>
 							<td>
 								<div class='lamond-menu-logo-preview-wrapper'>
 									<img id='lamond-menu-logo-transparent-preview' src='' width='100' height='100'
@@ -35,14 +35,14 @@ function lamond_menu_admin_page()
 									<span class="lamond-menu-logo-path" id='lamond-menu-logo-transparent-path'></span>
 								</div>
 								<input id="upload_logo_transparent_button" type="button" class="button"
-									value="<?php _e('Upload logo transparent'); ?>" />
+									value="<?php _e('Upload logo transparent', 'lamond-menu'); ?>" />
 								<input type='hidden' name='lamond-menu-logo_transparent_attachment_id'
 									id='lamond-menu-logo_transparent_attachment_id' value=''>
 							</td>
 						</tr>
 
 						<tr>
-							<th scope="row">Logo sticky</th>
+							<th scope="row"<?php _e('Logo transparent', 'lamond-menu'); ?>>Logo sticky</th>
 							<td>
 								<div class='lamond-menu-logo-preview-wrapper'>
 									<img id='lamond-menu-logo-sticky-preview' src='' width='100' height='100'
@@ -50,47 +50,47 @@ function lamond_menu_admin_page()
 										<span class="lamond-menu-logo-path" id='lamond-menu-logo-sticky-path'></span>
 								</div>
 								<input id="upload_logo_sticky_button" type="button" class="button"
-									value="<?php _e('Upload logo sticky'); ?>" />
+									value="<?php _e('Upload logo sticky', 'lamond-menu'); ?>" />
 								<input type='hidden' name='lamond-menu-logo_sticky_attachment_id' id='lamond-menu-logo_sticky_attachment_id'
 									value=''>
 							</td>
 						</tr>
 
 						<tr>
-							<th scope="row">Logo header</th>
+							<th scope="row"><?php _e('Logo header', 'lamond-menu'); ?></th>
 							<td>
 								<input id="logo_header" type="text" name="lamond_menu_logo_header" value="<?php echo $logo_header ?>">
 							</td>
 						</tr>
 
 						<tr>
-							<th scope="row">Logo description</th>
+							<th scope="row"><?php _e('Logo description', 'lamond-menu'); ?></th>
 							<td>
 								<input id="logo_description" type="text" name="lamond_menu_logo_description" value="<?php echo $logo_description ?>">
 							</td>
 						</tr>
 
 						<tr>
-							<th scope="row">Custom CSS</th>
+							<th scope="row"><?php _e('Custom CSS', 'lamond-menu'); ?></th>
 							<td>
 							<textarea name="custom_css" rows="30" cols="50" class="large-text"><?php echo esc_textarea($custom_css)?></textarea>
 							</td>
 						</tr>
 
 						<tr>
-							<th scope="row">Display woocommerce cart</th>
+							<th scope="row"><?php _e('Display woocommerce cart', 'lamond-menu'); ?></th>
 							<td>
 							<input type="checkbox" name="lamond_menu_display_cart" value="1" <?php echo checked(1, $display_cart, false); ?>>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row">Display user login icon</th>
+							<th scope="row"><?php _e('Display user login icon', 'lamond-menu'); ?></th>
 							<td>
 							<input type="checkbox" id="lamond_menu_display_user_login" name="lamond_menu_display_user_login" value="1" <?php echo checked(1, $display_user_login, false); ?>>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row">User login page</th>
+							<th scope="row"><?php _e('User login page', 'lamond-menu'); ?></th>
 							<td>
 							<?php lamond_menu_display_select($user_login_path, 'lamond_menu_user_login_page')?>
 							</td>
@@ -98,7 +98,7 @@ function lamond_menu_admin_page()
 					</tbody>
 				</table>
 
-				<p><input type="submit" class="button-primary" value="Save settings"></p>
+				<p><input type="submit" class="button-primary" value="<?php _e('Save settings', 'lamond-menu'); ?>"></p>
 			</form>
 
 		</div>
