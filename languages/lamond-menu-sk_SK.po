@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: LaMond Menu 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-09 19:02+0200\n"
-"PO-Revision-Date: 2025-10-09 19:22+0200\n"
+"PO-Revision-Date: 2026-01-28 22:29+0100\n"
 "Last-Translator: \n"
 "Language-Team: Slovak\n"
 "Language: sk_SK\n"
@@ -71,3 +71,12 @@ msgstr "Môj účet"
 #: lamond-menu.php:41 lamond-menu.php:49
 msgid "LaMond menu"
 msgstr "LaMond menu"
+
+msgid "Add <strong>%s</strong> more to get <strong>free shipping.</strong>"
+msgstr "Pre <strong>dopravu zadarmo</strong> nakúpte ešte za <strong>%s</strong>."
+
+msgid "You’ve unlocked <strong>free shipping!</strong>"
+msgstr "Dopravu máte <strong>zadarmo!</strong>"
+
+msgid "Applies to %s"
+msgstr "Vzťahuje sa na %s"

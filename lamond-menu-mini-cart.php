@@ -13,7 +13,8 @@ function lamond_menu_get_woocommerce_minicart($class = '')
     $output_html .= '<a href="' . get_permalink(wc_get_page_id('cart')) . '"
 										   class="lamond-menu-minicart-link">
 											<div class="lamond-menu-minicart-icon-wrapper">
-												<i class="shopping bag2 icon"></i>
+												<i class="lamond-menu-cart-icon shopping bag2 icon"></i>
+                                                <i class="lamond-menu-cart-spinner loading spinner icon"></i>
 												<span class="lamond-menu-minicart-text">'
         . esc_html__('Shopping Cart', 'lamond-menu') .
         '</span>'

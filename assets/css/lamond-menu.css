@@ -201,6 +201,7 @@ header.lamond-menu .lamond-menu-icons {
 }
 
 /* MINI CART */
+/*------------------------------------*/
 header.lamond-menu .lamond-menu-minicart-icon-wrapper i,
 .lamond-mobile-menu .lamond-menu-minicart-icon-wrapper i,
 header.lamond-menu .lamond-menu-user-login-icon-wrapper i,
@@ -214,7 +215,7 @@ header.lamond-menu .lamond-menu-minicart,
     position: relative;
 }
 
-header.lamond-menu .lamond-menu-minicart.screen-menu:hover .lamond-menu-dropdown-menu,
+header.lamond-menu .lamond-menu-minicart:not(.lamond-menu-cart-loading).screen-menu:hover .lamond-menu-dropdown-menu,
 header.lamond-menu .lamond-menu-dropdown-menu.screen-menu:hover {
     display: block;
 }
@@ -234,7 +235,7 @@ header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu 
 
 /*  CART HOVER CONTENT PANEL */
 header.lamond-menu .lamond-menu-minicart.screen-menu .lamond-menu-dropdown-menu-panel {
-    width: 220px;
+    width: 300px;
     padding: 15px;
     box-shadow: 0 0 1.6rem rgba(0, 0, 0, .25);
 }
@@ -283,6 +284,35 @@ header.lamond-menu .lamond-menu-minicart .lm-cart-counter.empty,
     display: none;
 }
 
+/* Spinner */
+/* ---------------------------------------------  */
+.lamond-menu-minicart .spinner.lamond-menu-cart-spinner {
+	display: none;
+}
+
+.lamond-menu-minicart.lamond-menu-cart-loading a { pointer-events: none; cursor: default; }
+header.lamond-menu .lamond-menu-minicart.lamond-menu-cart-loading .lm-cart-counter,
+.lamond-mobile-menu .lamond-menu-minicart.lamond-menu-cart-loading .lm-cart-counter { display: none; }
+.lamond-menu-minicart .lamond-menu-minicart-icon-wrapper { 
+    display: inline-flex;
+	align-items: center;
+	justify-content: center;
+    position: relative; 
+}
+
+.lamond-menu-minicart.lamond-menu-cart-loading .spinner.lamond-menu-cart-spinner { 
+    top: 8px;
+    right: 3px;
+    position: absolute;
+    display: block;
+    z-index: 10;
+    font-size: 18px;
+}
+.lamond-menu-minicart .lamond-menu-cart-icon { transition: opacity 0.15s ease; }
+.lamond-menu-minicart.lamond-menu-cart-loading .lamond-menu-cart-icon { opacity: 0.3; }
+
+
+/*------------------------------------*/
 /* END OF MINI CART */
 
 /*------------------------------------*\
@@ -461,7 +491,68 @@ header.lamond-menu .nav_more {
     }
 }
 
+/* ---------------------------------------------  */
+
+.lamond-menu-fs-bar {
+	margin-bottom: 10px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 4px;
+	font-size: 14px;
+    color: #1F4B58;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.lamond-menu-fs-bar.free-shipping strong {
+    color: #378201;
+}
+
+.lamond-cart-free-shipping-row .lamond-menu-fs-bar {
+    background: transparent;
+}
+
+.lamond-menu-fs-text-container {
+    margin-bottom: 2px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+}
+
+.lamond-menu-fs-text-container .shipping2.icon { position: relative; top: -4px; }
+.lamond-menu-fs-text-container > span { flex: 0 0 auto; color: #1F4B58; font-size: 30px; height: 30px;}
+.lamond-menu-fs-text { line-height: 1.2em; }
+
+.lamond-menu-fs-progress-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lamond-menu-fs-min-text {
+    flex: 0 0 auto;
+}
+
+.lamond-menu-fs-progress {
+	height: 6px;
+	background: #ddd;
+	border-radius: 3px;
+	overflow: hidden;
+    flex: 1 1 auto;
+}
+
+.lamond-menu-fs-progress span {
+	display: block;
+	height: 100%;
+	background: #1F4B58;
+	background-size: 40px 40px;
+}
+
+.lamond-menu-fs-bar.free-shipping .lamond-menu-fs-progress span { background: #378201; }
+
 /* From Animate.css */
+/* ---------------------------------------------  */
 :root {
     --animate-duration: 1s;
     --animate-delay: 1s;
@@ -675,3 +766,32 @@ header.lamond-menu .nav_more {
     -webkit-animation-name: fadeInDown;
     animation-name: fadeInDown;
   }
+
+/* Tooltip box */
+/* ---------------------------------------------  */
+.lamond-menu-tooltip { position: relative; }
+
+.lamond-menu-tooltip::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	top: 150%;
+	left: 50%;
+	transform: translateX(-50%);
+	background-color: #f2f2f2;
+    border: 1px solid #e1e1e1;
+	padding: 10px;
+	border-radius: 4px;
+	font-size: 14px;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s ease, transform 0.15s ease;
+	transform: translate(-50%, 4px);
+	z-index: 10;
+}
+
+/* Show on hover */
+.lamond-menu-tooltip:hover::after {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}

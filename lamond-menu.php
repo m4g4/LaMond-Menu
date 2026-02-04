@@ -2,10 +2,11 @@
 /*
  * Plugin Name: Martin LaMond Menu
  * Description: Toto je druhy najlepsi plugin na svete! Az po WooCommerce Custom Shop :-)
- * Version:  3.6.0
+ * Version:  3.7.0
  * Author: Matulo Gabor
  * Developer: Matulo Gabor
  * License: MIT
+ * Text Domain: lamond-menu
  */
 
 
@@ -14,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
-define('LAMOND_MENU_PLUGIN_VERSION', '3.6.0');
+define('LAMOND_MENU_PLUGIN_VERSION', '3.7.0');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -32,6 +33,9 @@ if (!class_exists('LaMondMenu')) {
 			add_action('wp_footer', array($this, 'enqueue_styles'));
 			add_action('wp_footer', array($this, 'enqueue_scripts'));
 			add_action('wp_body_open', array($this, 'add_header'));
+
+			add_action( 'woocommerce_widget_shopping_cart_before_buttons', array($this, 'free_shipping_progress_bar' ));
+			add_action( 'woocommerce_cart_totals_after_order_total', [ $this, 'cart_free_shipping_progress_bar' ]);
 
 			add_filter('woocommerce_add_to_cart_fragments', array($this, 'add_to_cart_fragments'), 50);
 
@@ -190,14 +194,144 @@ if (!class_exists('LaMondMenu')) {
 
 			return $fragments;
 		}
+
+		public function cart_free_shipping_progress_bar() {
+			$data = $this->get_free_shipping_data();
+			if ( empty( $data ) ) {
+				return;
+			}
+
+			?>
+			<tr class="lamond-cart-free-shipping-row">
+				<td colspan="2">
+					<?php $this->print_free_shipping_progress_bar($data); ?>
+				</td>
+			</tr>
+			<?php
+		}
+
+		public function free_shipping_progress_bar() {
+			$data = $this->get_free_shipping_data();
+			if ( empty( $data ) ) {
+				return;
+			}
+
+			$this->print_free_shipping_progress_bar($data);
+		}
+
+		public function print_free_shipping_progress_bar($data) {
+			$doneCss = $data['progress'] == 100 ? 'free-shipping' : '';
+			?>
+
+			<div class="lamond-menu-fs-bar <?php echo $doneCss; ?>">
+				<div class="lamond-menu-fs-text-container">
+					<span><i class="shipping2 icon"></i></span>
+					<div class="lamond-menu-fs-text">
+						<?php echo wp_kses_post( $data['message'] ); ?>
+						<span class="lamond-menu-tooltip" data-tooltip="<?php echo sprintf(__( 'Applies to %s', 'lamond-menu' ), $data['country_name']); ?>">
+							<i class="help circle icon"></i>
+						</span>
+					</div> 
+				</div>
+				<div class="lamond-menu-fs-progress-container">
+					<div class="lamond-menu-fs-progress">
+						<span style="width: <?php echo esc_attr( $data['progress'] ); ?>%;"></span>
+					</div>
+					<div class="lamond-menu-fs-min-text"><?php echo wc_price( $data['free_shipping_min'], array('decimals' => 0) ) ?></div>
+				</div>
+			</div>
+
+			<?php
+		}
+
+		private function get_free_shipping_data() {
+			$cart = WC()->cart;
+
+			if ( !$cart ) {
+				return;
+			}
+
+			$country_code = WC()->customer->get_shipping_country() ?: WC()->countries->get_base_country();
+
+			$countries = WC()->countries->get_countries();
+			$country_name = isset( $countries[ $country_code ] )
+				? $countries[ $country_code ]
+				: $country_code;
+
+			$method = $this->get_free_shipping_method($country_code);
+			if ( !$method) { return; }
+
+			$free_shipping_min = $method->min_amount;
+
+			// No free shipping configured
+			if ( $free_shipping_min <= 0 ) { return; }
+
+			$cart_total = $this->get_cart_amount_for_free_shipping($cart, $method);
+
+			// Clamp cart total
+			$cart_total = max( 0, $cart_total );
+
+			if ( $cart_total >= $free_shipping_min ) {
+				$progress = 100;
+				$message  = __( 'You’ve unlocked <strong>free shipping!</strong>', 'lamond-menu' );
+			} else {
+				$remaining = $free_shipping_min - $cart_total;
+
+				$progress = round(
+					( $cart_total / $free_shipping_min ) * 100
+				);
+
+				// Safety clamp
+				$progress = min( 100, max( 0, $progress ) );
+
+				$message = sprintf(
+					__( 'Add <strong>%s</strong> more to get <strong>free shipping.</strong>', 'lamond-menu' ),
+					wc_price( $remaining )
+				);
+			}
+
+			return array(
+				'message' => $message,
+				'country_name' => $country_name,
+				'progress' => $progress,
+				'free_shipping_min' => $free_shipping_min
+			);
+		}
+
+		private function get_free_shipping_method($country) {
+			
+			$destination = array( 'country' => $country);
+
+			$zone = wc_get_shipping_zone( array( 'destination' => $destination ) );
+
+			if ( !$zone ) { return false; }
+
+			foreach ( $zone->get_shipping_methods( true ) as $method ) {
+				if ( 'free_shipping' === $method->id && 'yes' === $method->enabled ) {
+					return $method;
+				}
+			}
+
+			return false;
+		}
+
+		private function get_cart_amount_for_free_shipping($cart, WC_Shipping_Free_Shipping $method ) {		
+			$subtotal = (float) $cart->get_subtotal();
+			$discount = (float) $cart->get_discount_total();
+				
+			if ( 'yes' === $method->ignore_discounts ) {
+				return $subtotal;
+			}
+		
+			return max( 0, $subtotal - $discount );
+		}
 	}
 }
 
 // Load main plugin class
 $laMondMenu = new LaMondMenu();
 
-function lamond_menu_woocommerce_mini_cart_counter($count = '')
-{
+function lamond_menu_woocommerce_mini_cart_counter($count = ''){
 	$empty_class = '';
 	if (empty($count)) {
 		$count = '';

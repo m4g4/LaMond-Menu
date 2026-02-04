@@ -146,7 +146,37 @@
         }
     }
 
+    var cart = {
+        'init': function () {
+            this.attachEventListeners();
+        },
+
+        'attachEventListeners': function () {
+            /* Listen on woocommerce cart events */
+            const miniCartElem = $('.lamond-menu-minicart');
+            if ( !miniCartElem.length ) {
+		        return;
+	        }
+            let spinnerTimeout = null;
+	        $(document.body)
+	        	.on('wc_fragment_refresh updated_wc_div', function () {
+	        		miniCartElem.addClass('lamond-menu-cart-loading');
+
+                    // Fallback if wc_fragments_refreshed is not fired
+                    clearTimeout(spinnerTimeout);
+		            spinnerTimeout = setTimeout(function () {
+			            miniCartElem.removeClass('lamond-menu-cart-loading');
+		            }, 5000);
+	        	})
+	        	.on('wc_fragments_refreshed wc_fragments_loaded', function () {
+	        		miniCartElem.removeClass('lamond-menu-cart-loading');
+	        	});
+        }
+    }
+
     $(document).ready(function () {
         navigation.init();
+        cart.init();
     });
+
 })(jQuery);

@@ -70,3 +70,12 @@ msgstr ""
 #: lamond-menu.php:41 lamond-menu.php:49
 msgid "LaMond menu"
 msgstr ""
+
+msgid "Add %s more to get <strong>free shipping.</strong>"
+msgstr ""
+
+msgid "You’ve unlocked <strong>free shipping!</strong>"
+msgstr ""
+
+msgid "Applies to %s"
+msgstr ""
