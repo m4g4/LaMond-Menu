@@ -9,6 +9,7 @@ a.lamond-menu-home-link:hover {
 
 .lamond-menu-margin {
     clear: both;
+    height: 0;
 }
 
 header.lamond-menu {

@@ -10,8 +10,8 @@ header.lamond-menu .header-wrapper {
 	height: 87px;
 }
 
-/* Margin element on non-body pages. Has to be the same as previous height. */
-body:not(.home) .lamond-menu-margin {
+/* Margin element on non-transparent header pages. Has to be the same as previous height. */
+.lamond-menu-margin:not(.header-transparent) {
     height: 87px;
 }
 

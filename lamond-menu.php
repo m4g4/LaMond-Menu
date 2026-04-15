@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Martin LaMond Menu
  * Description: Toto je druhy najlepsi plugin na svete! Az po WooCommerce Custom Shop :-)
- * Version:  3.7.0
+ * Version:  3.8.0
  * Author: Matulo Gabor
  * Developer: Matulo Gabor
  * License: MIT
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
-define('LAMOND_MENU_PLUGIN_VERSION', '3.7.0');
+define('LAMOND_MENU_PLUGIN_VERSION', '3.8.0');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -34,17 +34,15 @@ if (!class_exists('LaMondMenu')) {
 			add_action('wp_footer', array($this, 'enqueue_scripts'));
 			add_action('wp_body_open', array($this, 'add_header'));
 
-			add_action( 'woocommerce_widget_shopping_cart_before_buttons', array($this, 'free_shipping_progress_bar' ));
-			add_action( 'woocommerce_cart_totals_after_order_total', [ $this, 'cart_free_shipping_progress_bar' ]);
-
-			add_filter('woocommerce_add_to_cart_fragments', array($this, 'add_to_cart_fragments'), 50);
-
 			add_action('init', array($this, 'register_menus'));
 			register_nav_menus(
 				array(
 					'lamond_menu' => esc_html__('LaMond menu', 'lamond-menu'),
 				)
 			);
+
+			add_action('add_meta_boxes', array($this, 'add_transparent_header_meta_box'));
+			add_action('save_post', array($this, 'save_transparent_header_meta_box'));
 		}
 
 		public function register_menus() {
@@ -53,6 +51,36 @@ if (!class_exists('LaMondMenu')) {
             		'lamond_menu' => esc_html__('LaMond menu', 'lamond-menu'),
         		)
     		);
+		}
+
+		public function add_transparent_header_meta_box()
+		{
+			add_meta_box(
+				'lamond_menu_transparent_header',
+				__('Transparent Header', 'lamond-menu'),
+				array($this, 'render_transparent_header_meta_box'),
+				'page',
+				'side',
+				'default'
+			);
+		}
+
+		public function render_transparent_header_meta_box($post)
+		{
+			$value = get_post_meta($post->ID, '_lamond_transparent_header', true);
+			?>
+			<input type="checkbox" id="lamond_transparent_header" name="lamond_transparent_header" value="1" <?php checked($value, 1); ?>>
+			<label for="lamond_transparent_header"><?php _e('Enable transparent header on this page', 'lamond-menu'); ?></label>
+			<?php
+		}
+
+		public function save_transparent_header_meta_box($post_id)
+		{
+			if (array_key_exists('lamond_transparent_header', $_POST)) {
+				update_post_meta($post_id, '_lamond_transparent_header', 1);
+			} else {
+				delete_post_meta($post_id, '_lamond_transparent_header');
+			}
 		}
 
 		public function load_textdomain() {
@@ -110,12 +138,17 @@ if (!class_exists('LaMondMenu')) {
 
 			if (is_front_page()) {
 				$header_classes = 'header-transparent';
+				$margin_class = 'header-transparent';
+			} elseif (is_singular('page') && get_post_meta(get_the_ID(), '_lamond_transparent_header', true)) {
+				$header_classes = 'header-transparent';
+				$margin_class = 'header-transparent';
 			} else {
 				$header_classes = 'header-sticky';
+				$margin_class = '';
 			}
 
 			?>
-			<div class="lamond-menu-margin"></div>
+			<div class="lamond-menu-margin <?php echo esc_attr($margin_class); ?>"></div>
 			<header class="lamond-menu override <?php echo esc_attr($header_classes); ?>">
 				<div class="header-container">
 					<div class="header-wrapper">
