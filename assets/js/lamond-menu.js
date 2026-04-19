@@ -1,4 +1,12 @@
 (function($){
+    var CONFIG = {
+        'scrollDebounce': 100,
+        'resizeDebounce': 100,
+        'mobileBreakpoint': 768,
+        'headerScrollThreshold': 80,
+        'spinnerTimeout': 5000
+    };
+
     var utils = {
         'debounce': function (func, wait, immediate) {
             var timeout;
@@ -18,7 +26,7 @@
                 }
             };
         }
-    }
+    };
 
     var navigation = {
         'init': function () {
@@ -32,7 +40,8 @@
 
         'initNavMoreClickHandler': function () {
             var self = this;
-            $(".lamond-menu .nav_more").click(function () {
+            $(".lamond-menu .nav_more").click(function (event) {
+                event.preventDefault();
                 if (self.isMobileMenuOpen()) {
                     self.closeMobileMenu();
                 } else {
@@ -42,7 +51,8 @@
         },
 
         'initCollapseHandlers': function () {
-            $(".lamond-mobile-menu .mobile-navbar > ul li.menu-item-has-children a").click(function () {
+            $(".lamond-mobile-menu .mobile-navbar > ul li.menu-item-has-children > a").click(function (event) {
+                event.preventDefault();
                 if ($(this).parent().hasClass('expanded')) {
                     $(this).parent().removeClass('expanded');
                 } else {
@@ -55,7 +65,7 @@
             var self = this;
             var isTarget = function (eventTarget, target) {
                 return target.is(eventTarget) || target.has(eventTarget).length > 0;
-            }
+            };
 
             $(document).on("click", function(event){
                 var navigation = $(".lamond-mobile-menu");
@@ -93,7 +103,7 @@
         },
 
         'attachScrollNavbarTransparency': function () {
-            var toggleTransparency = utils.debounce(this.toggleNavbarTransparency, 17);
+            var toggleTransparency = utils.debounce(this.toggleNavbarTransparency, CONFIG.scrollDebounce);
             $(window).on(
                 'scroll', toggleTransparency
             );
@@ -109,12 +119,13 @@
 
             var toggleResize = utils.debounce(function () {
                 if (self.isMobileMenuOpen()) {
-                    if ($(window).width() >= 768) {
+                    if ($(window).width() >= CONFIG.mobileBreakpoint) {
                         self.closeMobileMenu();
                     }
+                } else {
+                    setMobileMenuHeight();
                 }
-                setMobileMenuHeight();
-            }, 50);
+            }, CONFIG.resizeDebounce);
 
             $(window).on(
                 'resize', toggleResize
@@ -128,7 +139,7 @@
             if (navbarHome.length === 0) {
                 return;
             }
-            headerWithTopbar = 80;
+            const headerWithTopbar = CONFIG.headerScrollThreshold;
 
             if ($(document).scrollTop() > headerWithTopbar) {
                 navbarHome.addClass('scrolled');
@@ -144,35 +155,34 @@
                 }
             }
         }
-    }
+    };
 
     var cart = {
         'init': function () {
             this.attachEventListeners();
         },
 
-        'attachEventListeners': function () {
-            /* Listen on woocommerce cart events */
+'attachEventListeners': function () {
             const miniCartElem = $('.lamond-menu-minicart');
             if ( !miniCartElem.length ) {
-		        return;
-	        }
+ 		        return;
+ 	        }
             let spinnerTimeout = null;
-	        $(document.body)
-	        	.on('wc_fragment_refresh updated_wc_div', function () {
-	        		miniCartElem.addClass('lamond-menu-cart-loading');
+ 	        $(document.body)
+ 	        	.on('wc_fragment_refresh updated_wc_div', function () {
+ 	        		miniCartElem.addClass('lamond-menu-cart-loading');
 
-                    // Fallback if wc_fragments_refreshed is not fired
                     clearTimeout(spinnerTimeout);
-		            spinnerTimeout = setTimeout(function () {
-			            miniCartElem.removeClass('lamond-menu-cart-loading');
-		            }, 5000);
-	        	})
-	        	.on('wc_fragments_refreshed wc_fragments_loaded', function () {
-	        		miniCartElem.removeClass('lamond-menu-cart-loading');
-	        	});
+ 		            spinnerTimeout = setTimeout(function () {
+ 			            miniCartElem.removeClass('lamond-menu-cart-loading');
+ 		            }, CONFIG.spinnerTimeout);
+ 	        	})
+ 	        	.on('wc_fragments_refreshed wc_fragments_loaded', function () {
+ 	        		miniCartElem.removeClass('lamond-menu-cart-loading');
+                   clearTimeout(spinnerTimeout);
+ 	        	});
         }
-    }
+    };
 
     $(document).ready(function () {
         navigation.init();
