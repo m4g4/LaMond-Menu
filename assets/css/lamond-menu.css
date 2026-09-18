@@ -797,13 +797,18 @@ header.lamond-menu .nav_more {
 	transform: translate(-50%, 0);
 }
 
-/* Image logo description */
+/* Image logo and description */
+header.lamond-menu .lamond-menu-image-logo-wrapper {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
 header.lamond-menu .lamond-menu-image-description {
-	text-align: center;
 	font-size: 12px;
-	line-height: 1.2;
+	line-height: 1.3;
 	color: #5a5a5a;
-	padding-bottom: 5px;
+	max-width: 220px;
 }
 
 header.lamond-menu.header-transparent .lamond-menu-image-description {

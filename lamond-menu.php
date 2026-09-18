@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Martin LaMond Menu
  * Description: Toto je druhy najlepsi plugin na svete! Az po WooCommerce Custom Shop :-)
- * Version:  3.8.3
+ * Version:  3.8.4
  * Author: Matulo Gabor
  * Developer: Matulo Gabor
  * License: MIT
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
-define('LAMOND_MENU_PLUGIN_VERSION', '3.8.3');
+define('LAMOND_MENU_PLUGIN_VERSION', '3.8.4');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -157,13 +157,19 @@ if (!class_exists('LaMondMenu')) {
 
 								<?php 
 									if ($image_logo) {
+										$image_logo_description = get_option('lamond_menu_image_logo_description');
+
+										echo '<div class="lamond-menu-image-logo-wrapper">';
+										echo '<div class="lamond-menu-image-logo">';
 										echo $this->get_logo($logo_tr_id, 'transparent');
 										echo $this->get_logo($logo_sticky_id, 'sticky');
+										echo '</div>';
 
-										$image_logo_description = get_option('lamond_menu_image_logo_description');
 										if (!empty($image_logo_description)) {
 											echo '<div class="lamond-menu-description lamond-menu-image-description">' . esc_html($image_logo_description) . '</div>';
 										}
+
+										echo '</div>';
 									} else {
 										?>
 										<div class="lamond-menu-title">
