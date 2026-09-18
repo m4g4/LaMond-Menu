@@ -60,6 +60,74 @@ msgstr "Stránka prihlásenia používateľa"
 msgid "Save settings"
 msgstr "Uložiť nastavenia"
 
+#: lamond-menu-admin-page.php:18
+msgid "LaMond menu settings"
+msgstr "Nastavenia LaMond menu"
+
+#: lamond-menu-admin-page.php:19
+msgid "Configure the menu header, logo and icons displayed across the site."
+msgstr "Nakonfigurujte hlavičku menu, logo a ikony zobrazené na stránke."
+
+#: lamond-menu-admin-page.php:32
+msgid "Logo"
+msgstr "Logo"
+
+#: lamond-menu-admin-page.php:33
+msgid "Choose between a text logo or an image logo."
+msgstr "Vyberte si medzi textovým logom alebo obrázkovým logom."
+
+#: lamond-menu-admin-page.php:59
+msgid "Logo sticky"
+msgstr "Pevné logo"
+
+#: lamond-menu-admin-page.php:64
+msgid "Main title of the text logo."
+msgstr "Hlavný názov textového loga."
+
+#: lamond-menu-admin-page.php:72
+msgid "Small subtitle shown below the title."
+msgstr "Malý podnadpis zobrazený pod názvom."
+
+#: lamond-menu-admin-page.php:84
+msgid "Image logo description"
+msgstr "Popis obrázkového loga"
+
+#: lamond-menu-admin-page.php:86
+msgid "Optional text shown below the logo image."
+msgstr "Voliteľný text zobrazený pod obrázkom loga."
+
+#: lamond-menu-admin-page.php:99
+msgid "Adjust the header styling to match your theme."
+msgstr "Upravte štýly hlavičky tak, aby zodpovedali vašej téme."
+
+#: lamond-menu-admin-page.php:103
+msgid "Custom styles"
+msgstr "Vlastné štýly"
+
+#: lamond-menu-admin-page.php:104
+msgid "Applies to the header, sticky and mobile menu."
+msgstr "Vzťahuje sa na hlavičku, pevné a mobilné menu."
+
+#: lamond-menu-admin-page.php:110
+msgid "Header icons"
+msgstr "Ikony hlavičky"
+
+#: lamond-menu-admin-page.php:111
+msgid "Choose which icons appear next to the navigation."
+msgstr "Vyberte, ktoré ikony sa zobrazia vedľa navigácie."
+
+#: lamond-menu-admin-page.php:123
+msgid "Show the cart icon with item count in the header."
+msgstr "Zobraziť v hlavičke ikonu košíka s počtom položiek."
+
+#: lamond-menu-admin-page.php:130
+msgid "Show the login and account icon in the header."
+msgstr "Zobraziť v hlavičke ikonu prihlásenia a účtu."
+
+#: lamond-menu-admin-page.php:141
+msgid "Page where the users are sent to log in."
+msgstr "Stránka, na ktorú sú používatelia presmerovaní na prihlásenie."
+
 #: lamond-menu-mini-cart.php:18
 msgid "Shopping Cart"
 msgstr "Košík"

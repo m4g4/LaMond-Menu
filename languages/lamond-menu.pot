@@ -59,6 +59,74 @@ msgstr ""
 msgid "Save settings"
 msgstr ""
 
+#: lamond-menu-admin-page.php:18
+msgid "LaMond menu settings"
+msgstr ""
+
+#: lamond-menu-admin-page.php:19
+msgid "Configure the menu header, logo and icons displayed across the site."
+msgstr ""
+
+#: lamond-menu-admin-page.php:32
+msgid "Logo"
+msgstr ""
+
+#: lamond-menu-admin-page.php:33
+msgid "Choose between a text logo or an image logo."
+msgstr ""
+
+#: lamond-menu-admin-page.php:59
+msgid "Logo sticky"
+msgstr ""
+
+#: lamond-menu-admin-page.php:64
+msgid "Main title of the text logo."
+msgstr ""
+
+#: lamond-menu-admin-page.php:72
+msgid "Small subtitle shown below the title."
+msgstr ""
+
+#: lamond-menu-admin-page.php:84
+msgid "Image logo description"
+msgstr ""
+
+#: lamond-menu-admin-page.php:86
+msgid "Optional text shown below the logo image."
+msgstr ""
+
+#: lamond-menu-admin-page.php:99
+msgid "Adjust the header styling to match your theme."
+msgstr ""
+
+#: lamond-menu-admin-page.php:103
+msgid "Custom styles"
+msgstr ""
+
+#: lamond-menu-admin-page.php:104
+msgid "Applies to the header, sticky and mobile menu."
+msgstr ""
+
+#: lamond-menu-admin-page.php:110
+msgid "Header icons"
+msgstr ""
+
+#: lamond-menu-admin-page.php:111
+msgid "Choose which icons appear next to the navigation."
+msgstr ""
+
+#: lamond-menu-admin-page.php:123
+msgid "Show the cart icon with item count in the header."
+msgstr ""
+
+#: lamond-menu-admin-page.php:130
+msgid "Show the login and account icon in the header."
+msgstr ""
+
+#: lamond-menu-admin-page.php:141
+msgid "Page where the users are sent to log in."
+msgstr ""
+
 #: lamond-menu-mini-cart.php:18
 msgid "Shopping Cart"
 msgstr ""

@@ -796,3 +796,16 @@ header.lamond-menu .nav_more {
 	opacity: 1;
 	transform: translate(-50%, 0);
 }
+
+/* Image logo description */
+header.lamond-menu .lamond-menu-image-description {
+	text-align: center;
+	font-size: 12px;
+	line-height: 1.2;
+	color: #5a5a5a;
+	padding-bottom: 5px;
+}
+
+header.lamond-menu.header-transparent .lamond-menu-image-description {
+	color: #ffffff;
+}

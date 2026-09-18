@@ -82,6 +82,7 @@ if (!class_exists('LaMondMenuAdmin')) {
             update_option('lamond_menu_image_logo', $_POST['lamond_menu_image_logo']);
             update_option('lamond_menu_logo_header', $_POST['lamond_menu_logo_header']);
             update_option('lamond_menu_logo_description', $_POST['lamond_menu_logo_description']);
+            update_option('lamond_menu_image_logo_description', $_POST['lamond_menu_image_logo_description']);
             update_option('lamond_menu_display_user_login', $_POST['lamond_menu_display_user_login']);
             update_option('lamond_menu_user_login_page', $_POST['lamond_menu_user_login_page']);
 
