@@ -34,6 +34,11 @@ if (!class_exists('LaMondMenu')) {
 			add_action('wp_footer', array($this, 'enqueue_scripts'));
 			add_action('wp_body_open', array($this, 'add_header'));
 
+			add_action('woocommerce_widget_shopping_cart_before_buttons', array($this, 'free_shipping_progress_bar'));
+			add_action('woocommerce_cart_totals_after_order_total', array($this, 'cart_free_shipping_progress_bar'));
+
+			add_filter('woocommerce_add_to_cart_fragments', array($this, 'add_to_cart_fragments'), 50);
+
 			add_action('init', array($this, 'register_menus'));
 			register_nav_menus(
 				array(
