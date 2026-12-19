@@ -1,21 +1,20 @@
 <?php
 /*
- * Plugin Name: Martin LaMond Menu
- * Description: Toto je druhy najlepsi plugin na svete! Az po WooCommerce Custom Shop :-)
- * Version:  3.8.4
- * Author: Matulo Gabor
- * Developer: Matulo Gabor
+ * Plugin Name: LaMond Menu
+ * Description: Custom site header/menu with cache-friendly WooCommerce mini-cart fragments.
+ * Version: 4.0.0
+ * Author: m4g4
+ * Developer: m4g4
  * License: MIT
  * Text Domain: lamond-menu
  */
-
 
 if (!defined('ABSPATH')) {
 	exit;
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
-define('LAMOND_MENU_PLUGIN_VERSION', '3.8.4');
+define('LAMOND_MENU_PLUGIN_VERSION', '4.0.0');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -109,6 +108,10 @@ if (!class_exists('LaMondMenu')) {
 
 		public function enqueue_scripts()
 		{
+			if (get_option('lamond_menu_display_cart') && function_exists('WC')) {
+				wp_enqueue_script('wc-cart-fragments');
+			}
+
 			wp_enqueue_script('lamond-menu', plugins_url('assets/js/lamond-menu-'.LAMOND_MENU_PLUGIN_VERSION.'.min.js', __FILE__), array('jquery'), LAMOND_MENU_PLUGIN_VERSION, true);
 		}
 
@@ -236,10 +239,22 @@ if (!class_exists('LaMondMenu')) {
 
 		public function add_to_cart_fragments($fragments)
 		{
-			global $woocommerce;
-			$count = $woocommerce->cart->cart_contents_count;
+			$count = '';
+			if ( function_exists( 'WC' ) ) {
+				$woocommerce = WC();
+				if ( $woocommerce && isset( $woocommerce->cart ) && $woocommerce->cart ) {
+					$count = $woocommerce->cart->get_cart_contents_count();
+				}
+			}
 
 			$fragments['.lm-cart-counter'] = lamond_menu_woocommerce_mini_cart_counter($count);
+
+			if ( function_exists( 'woocommerce_mini_cart' ) ) {
+				ob_start();
+				woocommerce_mini_cart();
+				$mini_cart = ob_get_clean();
+				$fragments['div.widget_shopping_cart_content'] = '<div class="widget_shopping_cart_content">' . $mini_cart . '</div>';
+			}
 
 			return $fragments;
 		}

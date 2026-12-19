@@ -1,3 +1,8 @@
+4.0.0
+- cache-friendly: header mini-cart is rendered as a static shell (no cart/user-specific HTML in page cache).
+- mini-cart content and cart counter are refreshed via WooCommerce cart fragments; wc-cart-fragments is enqueued when needed.
+- JS triggers fragment refresh only when Woo cart cookies exist.
+
 3.8.4
 - image logo description is now displayed next to the logo in a flex panel.
 

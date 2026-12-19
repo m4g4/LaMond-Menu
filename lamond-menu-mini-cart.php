@@ -1,16 +1,24 @@
 <?php
 function lamond_menu_get_woocommerce_minicart($class = '')
 {
-    global $woocommerce;
+    $cart_url = '';
+    if (function_exists('wc_get_cart_url')) {
+        $cart_url = wc_get_cart_url();
+    } elseif (function_exists('wc_get_page_id')) {
+        $cart_page_id = wc_get_page_id('cart');
+        if ($cart_page_id > 0) {
+            $cart_url = get_permalink($cart_page_id);
+        }
+    }
 
-    $qty = 0;
-    if ($woocommerce && isset($woocommerce->cart)) {
-        $qty = $woocommerce->cart->get_cart_contents_count();
+    if (empty($cart_url)) {
+        error_log('LaMond Menu: cart page URL could not be resolved.');
+        $cart_url = home_url('/404');
     }
 
     $output_html = '';
-    $output_html .= '<div class="lamond-menu-minicart '.$class.'">';
-    $output_html .= '<a href="' . get_permalink(wc_get_page_id('cart')) . '"
+    $output_html .= '<div class="lamond-menu-minicart ' . $class . '">';
+    $output_html .= '<a href="' . esc_url($cart_url) . '"
 										   class="lamond-menu-minicart-link">
 											<div class="lamond-menu-minicart-icon-wrapper">
 												<i class="lamond-menu-cart-icon shopping bag2 icon"></i>
@@ -18,50 +26,19 @@ function lamond_menu_get_woocommerce_minicart($class = '')
 												<span class="lamond-menu-minicart-text">'
         . esc_html__('Shopping Cart', 'lamond-menu') .
         '</span>'
-        . lamond_menu_woocommerce_mini_cart_counter($qty) .
+        . lamond_menu_woocommerce_mini_cart_counter('') .
         '</div>
 										</a>';
 
     $output_html .= '<div class="lamond-menu-dropdown-menu">
                         <div class="lamond-menu-dropdown-menu-panel">
-											<div class="widget_shopping_cart_content">';
-
-    if ($woocommerce && isset($woocommerce->cart)) {
-        ob_start();
-
-        $template_mini_cart_path = str_replace(
-            array(
-                '\\',
-                '/'
-            ), DIRECTORY_SEPARATOR, get_stylesheet_directory() . '/woocommerce/cart/mini-cart.php');
-
-        if (file_exists($template_mini_cart_path) && is_file($template_mini_cart_path)) {
-            include $template_mini_cart_path;
-        } elseif (defined('WC_PLUGIN_FILE')) {
-            $original_mini_cart_path = str_replace(
-                array(
-                    '\\',
-                    '/'
-                ), DIRECTORY_SEPARATOR, dirname(WC_PLUGIN_FILE) . '/templates/cart/mini-cart.php');
-
-            if (file_exists($original_mini_cart_path) && is_file($original_mini_cart_path)) {
-                $args['list_class'] = '';
-                include $original_mini_cart_path;
-            }
-        }
-
-        $output_html .= ob_get_clean();
-    }
-
-
-    $output_html .= '
-											</div>
+											<div class="widget_shopping_cart_content"></div>
 										</div>
                                         </div>
 									</div>
 									';
 
-                                    return $output_html;
+    return $output_html;
 }
 
 function lamond_menu_get_user_login_icon($class = '') {
