@@ -1,3 +1,6 @@
+4.0.1
+- removed duplicate fragment refresh on load (Woo cart-fragments handles it).
+
 4.0.0
 - cache-friendly: header mini-cart is rendered as a static shell (no cart/user-specific HTML in page cache).
 - mini-cart content and cart counter are refreshed via WooCommerce cart fragments; wc-cart-fragments is enqueued when needed.

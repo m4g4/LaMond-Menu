@@ -2,7 +2,7 @@
 /*
  * Plugin Name: LaMond Menu
  * Description: Custom site header/menu with cache-friendly WooCommerce mini-cart fragments.
- * Version: 4.0.0
+ * Version: 4.0.1
  * Author: m4g4
  * Developer: m4g4
  * License: MIT
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
-define('LAMOND_MENU_PLUGIN_VERSION', '4.0.0');
+define('LAMOND_MENU_PLUGIN_VERSION', '4.0.1');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -33,12 +33,13 @@ if (!class_exists('LaMondMenu')) {
 			add_action('wp_footer', array($this, 'enqueue_scripts'));
 			add_action('wp_body_open', array($this, 'add_header'));
 
+			// TODO These hooks are deprecated and should be removed
 			add_action('woocommerce_widget_shopping_cart_before_buttons', array($this, 'free_shipping_progress_bar'));
 			add_action('woocommerce_cart_totals_after_order_total', array($this, 'cart_free_shipping_progress_bar'));
+			// TODO END OF these hooks are deprecated and should be removed
 
 			add_filter('woocommerce_add_to_cart_fragments', array($this, 'add_to_cart_fragments'), 50);
 
-			add_action('init', array($this, 'register_menus'));
 			register_nav_menus(
 				array(
 					'lamond_menu' => esc_html__('LaMond menu', 'lamond-menu'),

@@ -25,9 +25,6 @@
                     func.apply(context, args);
                 }
             };
-        },
-        'hasCartCookie': function () {
-            return /(?:^|;\s*)(woocommerce_items_in_cart=1|woocommerce_cart_hash=)/.test(document.cookie || '');
         }
     };
 
@@ -163,15 +160,6 @@
     var cart = {
         'init': function () {
             this.attachEventListeners();
-            this.refreshIfNeeded();
-        },
-
-        'refreshIfNeeded': function () {
-            var miniCartElem = $('.lamond-menu-minicart');
-            if (!miniCartElem.length || !utils.hasCartCookie()) {
-                return;
-            }
-            $(document.body).trigger('wc_fragment_refresh');
         },
 
         'attachEventListeners': function () {
