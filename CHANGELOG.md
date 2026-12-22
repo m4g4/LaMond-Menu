@@ -1,3 +1,6 @@
+4.0.2
+- cart counter now adds `has-N-items` class (e.g. `has-1-items`, `has-2-items`) for non-empty carts.
+
 4.0.1
 - removed duplicate fragment refresh on load (Woo cart-fragments handles it).
 

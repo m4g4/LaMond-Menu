@@ -2,7 +2,7 @@
 /*
  * Plugin Name: LaMond Menu
  * Description: Custom site header/menu with cache-friendly WooCommerce mini-cart fragments.
- * Version: 4.0.1
+ * Version: 4.0.2
  * Author: m4g4
  * Developer: m4g4
  * License: MIT
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('LAMOND_MENU_DIR', plugin_dir_path(__FILE__));
-define('LAMOND_MENU_PLUGIN_VERSION', '4.0.1');
+define('LAMOND_MENU_PLUGIN_VERSION', '4.0.2');
 
 require_once LAMOND_MENU_DIR . 'lamond-menu-admin.php';
 require_once LAMOND_MENU_DIR . 'lamond-menu-mini-cart.php';
@@ -397,13 +397,17 @@ if (!class_exists('LaMondMenu')) {
 $laMondMenu = new LaMondMenu();
 
 function lamond_menu_woocommerce_mini_cart_counter($count = ''){
-	$empty_class = '';
-	if (empty($count)) {
+	$classes = array('lm-cart-counter');
+	$count = intval($count);
+
+	if ($count < 1) {
+		$classes[] = 'empty';
 		$count = '';
-		$empty_class = 'empty';
+	} else {
+		$classes[] = 'has-' . $count . '-items';
 	}
 
-	$count_text = ' <span class="lm-cart-counter '.$empty_class.'">' . esc_html($count) . '</span> ';
+	$count_text = ' <span class="' . esc_attr(implode(' ', $classes)) . '">' . esc_html($count) . '</span> ';
 
 	return $count_text;
 }
